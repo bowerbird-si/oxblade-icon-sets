@@ -122,11 +122,25 @@ def load(name, spec, cache):
     return icons, artwork, wrapper
 
 
+def output_path(base, relative):
+    """Refuse to read or update generated output through a symlink."""
+    path = base
+    for part in Path(relative).parts:
+        if part in {"..", "/"}:
+            raise ValueError(f"{relative}: unsafe output path")
+        path = path / part
+        if path.is_symlink():
+            raise ValueError(f"{path}: symlinked output path")
+    return path
+
+
 def generate(name, spec, cache):
     icons, artwork, wrapper = load(name, spec, cache)
     crate = spec["crate"]
-    dest = ROOT / "crates" / crate
-    manifest = dest / "Cargo.toml"
+    if not re.fullmatch(r"oxblade-[a-z0-9][a-z0-9-]*", crate):
+        raise ValueError(f"{crate!r}: invalid output crate name")
+    dest = output_path(ROOT, f"crates/{crate}")
+    manifest = output_path(dest, "Cargo.toml")
     version = tomllib.loads(manifest.read_text())["package"]["version"] if manifest.is_file() else "0.1.0"
     ids = spec["licenses"]
     expression = " AND ".join(["MIT", *sorted(set(ids) - {"MIT"})])
@@ -218,11 +232,11 @@ def main():
     # Resolve and validate all selected inputs before writing any crate.
     outputs = [generate(name, config[name], args.archive_cache) for name in selected]
     for dest, files in outputs:
-        dirs = (dest / "src", dest / "svg", dest / "LICENSES")
+        dirs = tuple(output_path(dest, rel) for rel in ("src", "svg", "LICENSES"))
         extra = {path for base in dirs for path in base.rglob("*")
                  if path.is_file() and path.relative_to(dest).as_posix() not in files}
-        changed = [rel for rel, data in files.items()
-                   if not (dest / rel).is_file() or (dest / rel).read_bytes() != data]
+        paths = {rel: output_path(dest, rel) for rel in files}
+        changed = [rel for rel, data in files.items() if not paths[rel].is_file() or paths[rel].read_bytes() != data]
         if args.check:
             if extra or changed:
                 raise SystemExit(f"{dest.name}: {len(changed)} missing or changed and {len(extra)} obsolete files")
@@ -230,7 +244,7 @@ def main():
             for path in extra:
                 path.unlink()
             for rel in changed:
-                path = dest / rel
+                path = paths[rel]
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_bytes(files[rel])
         print(f"{dest.name}: verified {sum(p.endswith('.svg') for p in files)} SVGs")

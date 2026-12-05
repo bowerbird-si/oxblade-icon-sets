@@ -1,6 +1,7 @@
 """Tests for the importer's strict byte-preserving SVG gate."""
 import importlib.util
 from pathlib import Path
+import tempfile
 import unittest
 
 SPEC = importlib.util.spec_from_file_location("generate", Path(__file__).parents[1] / "generate.py")
@@ -23,3 +24,11 @@ class SvgTests(unittest.TestCase):
     def test_changed_license_or_archive_checksum_fails(self):
         with self.assertRaisesRegex(ValueError, "SHA-256 differs"):
             generate.checked(b"changed content", generate.sha(b"original"), "example licence")
+
+
+    def test_refuses_symlinked_destination(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "destination").symlink_to(root, target_is_directory=True)
+            with self.assertRaisesRegex(ValueError, "symlinked output path"):
+                generate.output_path(root, "destination/NOTICE")
