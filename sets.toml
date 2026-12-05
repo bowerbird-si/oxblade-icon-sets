@@ -132,7 +132,7 @@ artwork_repo = "FortAwesome/Font-Awesome"
 artwork_commit = "14c65a3747d0f3b751f15831fc719236aea8729d"
 artwork_license = "LICENSE.txt"
 artwork_sha256 = "20c6f40715a567c97b80f6944beb8bb325835cab47ea7dcab89ee3b8e077eced"
-artwork_notes = "The PHP wrapper rewrites the upstream markup. It retains solid/vector-square (6.7.2), regular/notdef (6.1.2), brands/tripadvisor (5.15.3), brands/penny-arcade and brands/acquisitions-incorporated (5.15.4). Our copy preserves each PHP SVG and its attribution comment."
+artwork_notes = 'The PHP wrapper adds fill="currentColor" to the upstream SVG root. It retains solid/vector-square (6.7.2), regular/notdef (6.1.2), brands/tripadvisor (5.15.3), brands/penny-arcade and brands/acquisitions-incorporated (5.15.4). Our copy preserves each PHP SVG and its attribution comment.'
 legalcode_sha256 = "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411"
 licenses = ["CC-BY-4.0"]
 attribution_comments = [

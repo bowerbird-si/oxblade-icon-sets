@@ -2,7 +2,7 @@ owenvoke/blade-fontawesome v3.3.1 (Font Awesome Free 7.3.1)
 
 PHP source: https://github.com/owenvoke/blade-fontawesome/tree/e1f679a1da22e75bdad9fe19865c3b0bff83c5e3
 Artwork: https://github.com/FortAwesome/Font-Awesome/tree/14c65a3747d0f3b751f15831fc719236aea8729d
-The PHP wrapper rewrites the upstream markup. It retains solid/vector-square (6.7.2), regular/notdef (6.1.2), brands/tripadvisor (5.15.3), brands/penny-arcade and brands/acquisitions-incorporated (5.15.4). Our copy preserves each PHP SVG and its attribution comment.
+The PHP wrapper adds fill="currentColor" to the upstream SVG root. It retains solid/vector-square (6.7.2), regular/notdef (6.1.2), brands/tripadvisor (5.15.3), brands/penny-arcade and brands/acquisitions-incorporated (5.15.4). Our copy preserves each PHP SVG and its attribution comment.
 Asset terms: CC-BY-4.0
 
 Original artwork notice:

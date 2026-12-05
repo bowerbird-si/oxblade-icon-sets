@@ -126,7 +126,7 @@ Register the styles you need with `icon_set!(oxblade_fa::solid)`, `icon_set!(oxb
 and `icon_set!(oxblade_fa::brands)`. Names match the PHP wrapper, for example `fas-house`,
 `far-bell` and `fab-github`. The crate has no Pro icons or font files.
 
-The PHP package rewrites the upstream markup. It also retains five icons removed from the current
+The PHP package adds `fill="currentColor"` to the upstream SVG root. It also retains five icons removed from the current
 artwork release. The crate copies the PHP files without changes and preserves their original
 attribution comments. See [NOTICE](../crates/oxblade-fa/NOTICE) for the five legacy files and full
 credits. When redistributing the SVGs, retain the comments and notices. If your build removes comments,
@@ -134,7 +134,8 @@ for example when minifying or rasterizing, include credit and the licence link i
 indicate any changes you made:
 
 > Icons from [Font Awesome Free](https://fontawesome.com/) by Fonticons, Inc., licensed under
-> [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). SVG markup from blade-fontawesome.
+> [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The blade-fontawesome wrapper added
+> `fill="currentColor"` to the SVG root. See the [full upstream notices](../crates/oxblade-fa/NOTICE).
 
 Brand icons are trademarks of their respective owners. Font Awesome asks that they be used only to
 represent the company, product or service they refer to.
