@@ -4,7 +4,7 @@ This page adds an icon set crate to a Rust project and registers it with oxblade
 
 ## Install
 
-The crates aren't on crates.io yet. Add oxblade-icons and the sets you want from Git:
+Add the renderer and the set crates you want:
 
 ```toml
 [dependencies]

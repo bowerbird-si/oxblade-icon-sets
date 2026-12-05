@@ -19,7 +19,7 @@ templates with the same names as in PHP, such as `heroicon-o-home` and `lucide-m
 The crates are versioned independently, so updating one set doesn't touch the other. They have no
 dependencies, no build script and no runtime file reads.
 
-**Status:** in development, not released yet. Install the crates from Git until the first release.
+**Status:** alpha.
 
 ## Quick start
 
