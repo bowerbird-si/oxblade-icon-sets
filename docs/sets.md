@@ -6,6 +6,7 @@ This page lists each icon set crate with its source version, icon count, name st
 
 | | |
 | --- | --- |
+| Crate | [oxblade-heroicons](https://crates.io/crates/oxblade-heroicons) |
 | Icons | 1,288 |
 | Source | [blade-ui-kit/blade-heroicons](https://github.com/driesvints/blade-heroicons) 2.7.0 |
 | Artwork | [Heroicons](https://github.com/tailwindlabs/heroicons) 2.2.0 |
@@ -22,6 +23,7 @@ icons; the other three have 324 each.
 
 | | |
 | --- | --- |
+| Crate | [oxblade-lucide](https://crates.io/crates/oxblade-lucide) |
 | Icons | 2,283 |
 | Source | [mallardduck/blade-lucide-icons](https://github.com/mallardduck/blade-lucide-icons) 2.0.38 |
 | Artwork | [Lucide](https://github.com/lucide-icons/lucide) 1.66.0 |
