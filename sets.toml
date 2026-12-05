@@ -52,3 +52,4 @@ artwork_repo = "phosphor-icons/core"
 artwork_commit = "7790ae563ef83ac36094b15b5e109d89fef09337"
 artwork_sha256 = "b5b1f1da112d18ea2147decfd48ddc1bf2b5aeb6c265381579340e95b15a2bb2"
 licenses = ["MIT"]
+rustdoc_example = "house"

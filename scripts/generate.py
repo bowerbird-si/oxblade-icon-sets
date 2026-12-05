@@ -210,6 +210,28 @@ workspace = true
             "/// SPDX terms applying to this crate.", f"pub const LICENSE: &str = {json.dumps(expression)};",
             "/// Combined upstream notices.", 'pub const NOTICE: &str = include_str!("../NOTICE");', "",
             "/// Sorted relative icon lookup keys and the original SVG text.", "#[rustfmt::skip]", "pub static ICONS: &[(&str, &str)] = &["]
+    if example := spec.get("rustdoc_example"):
+        if example not in icons:
+            raise ValueError(f"{name}: missing Rustdoc example icon {example!r}")
+        rust_crate = crate.replace("-", "_")
+        examples = iter((
+            f"assert_eq!({rust_crate}::FORMAT, 1);",
+            f"assert_eq!({rust_crate}::NAME, {json.dumps(name)});",
+            f"let blade_name = format!(\"{{}}-{example}\", {rust_crate}::PREFIX);\n"
+            f"assert_eq!(blade_name, {json.dumps(spec['prefix'] + '-' + example)});",
+            f"assert!({rust_crate}::SOURCE.contains({json.dumps(spec['package'])}));",
+            f"assert_eq!({rust_crate}::LICENSE, {json.dumps(expression)});",
+            f"assert!({rust_crate}::NOTICE.contains(\"Original artwork notice:\"));",
+            f"let icon = {rust_crate}::ICONS.iter().find(|(key, _)| *key == {json.dumps(example)});\n"
+            "assert!(icon.is_some_and(|(_, svg)| svg.starts_with(\"<svg\")));",
+        ))
+        documented = []
+        for line in code:
+            documented.append(line)
+            if line.startswith("/// "):
+                snippet = next(examples)
+                documented.extend(["///", "/// ```", *[f"/// {s}" for s in snippet.splitlines()], "/// ```"])
+        code = documented
     hashes = []
     for key, data in sorted(icons.items()):
         path = f"svg/{key}.svg"

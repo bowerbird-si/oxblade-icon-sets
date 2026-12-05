@@ -3,19 +3,49 @@
 #![forbid(unsafe_code)]
 
 /// Version of the generated icon data format.
+///
+/// ```
+/// assert_eq!(oxblade_phosphor::FORMAT, 1);
+/// ```
 pub const FORMAT: u32 = 1;
 /// Registry set name.
+///
+/// ```
+/// assert_eq!(oxblade_phosphor::NAME, "phosphor");
+/// ```
 pub const NAME: &str = "phosphor";
 /// Prefix for Blade Icons lookup and components.
+///
+/// ```
+/// let blade_name = format!("{}-house", oxblade_phosphor::PREFIX);
+/// assert_eq!(blade_name, "phosphor-house");
+/// ```
 pub const PREFIX: &str = "phosphor";
 /// Pinned PHP package and artwork versions.
+///
+/// ```
+/// assert!(oxblade_phosphor::SOURCE.contains("codeat3/blade-phosphor-icons"));
+/// ```
 pub const SOURCE: &str = "codeat3/blade-phosphor-icons 2.4.0 (Phosphor Icons 2.1.1)";
 /// SPDX terms applying to this crate.
+///
+/// ```
+/// assert_eq!(oxblade_phosphor::LICENSE, "MIT");
+/// ```
 pub const LICENSE: &str = "MIT";
 /// Combined upstream notices.
+///
+/// ```
+/// assert!(oxblade_phosphor::NOTICE.contains("Original artwork notice:"));
+/// ```
 pub const NOTICE: &str = include_str!("../NOTICE");
 
 /// Sorted relative icon lookup keys and the original SVG text.
+///
+/// ```
+/// let icon = oxblade_phosphor::ICONS.iter().find(|(key, _)| *key == "house");
+/// assert!(icon.is_some_and(|(_, svg)| svg.starts_with("<svg")));
+/// ```
 #[rustfmt::skip]
 pub static ICONS: &[(&str, &str)] = &[
     ("acorn", include_str!("../svg/acorn.svg")),
