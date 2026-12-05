@@ -8,9 +8,9 @@ The crates aren't on crates.io yet. Add oxblade-icons and the sets you want from
 
 ```toml
 [dependencies]
-oxblade-icons = { git = "https://github.com/bowerbird-si/oxblade-icons" }
-oxblade-heroicons = { git = "https://github.com/bowerbird-si/oxblade-icon-sets" }
-oxblade-lucide = { git = "https://github.com/bowerbird-si/oxblade-icon-sets" }
+oxblade-icons = "0.1"
+oxblade-heroicons = "0.1"
+oxblade-lucide = "0.1"
 ```
 
 ## Register

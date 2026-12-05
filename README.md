@@ -25,8 +25,8 @@ dependencies, no build script and no runtime file reads.
 
 ```toml
 [dependencies]
-oxblade-icons = { git = "https://github.com/bowerbird-si/oxblade-icons" }
-oxblade-lucide = { git = "https://github.com/bowerbird-si/oxblade-icon-sets" }
+oxblade-icons = "0.1"
+oxblade-lucide = "0.1"
 ```
 
 ```rust

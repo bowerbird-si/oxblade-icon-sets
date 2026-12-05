@@ -6,7 +6,7 @@ Each crate holds the SVG files of one pinned PHP icon package release, copied by
 upstream licence notices. [oxblade-icons](https://github.com/bowerbird-si/oxblade-icons) renders them;
 these crates only provide the data.
 
-The crates are in development and not released yet; install them from Git.
+Install either set with Cargo. The two crates have independent versions.
 
 | If you want to… | Read |
 | --- | --- |
