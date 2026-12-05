@@ -53,3 +53,24 @@ artwork_commit = "7790ae563ef83ac36094b15b5e109d89fef09337"
 artwork_sha256 = "b5b1f1da112d18ea2147decfd48ddc1bf2b5aeb6c265381579340e95b15a2bb2"
 licenses = ["MIT"]
 rustdoc_example = "house"
+
+[tabler]
+crate = "oxblade-tabler"
+prefix = "tabler"
+package = "secondnetwork/blade-tabler-icons"
+tag = "v3.54.0"
+repo = "secondnetwork/blade-tabler-icons"
+commit = "9dbf648331d285b2780b033f5eb6db74936ccbb4"
+archive_sha256 = "50846e3c4517fc284eea94c56178ec9822c25e6dc8ffe2586fc624215b311832"
+roots = ["resources/svg"]
+count = 7659
+wrapper_license = "LICENSE.md"
+wrapper_sha256 = "2280703e15827d860134cffd0e1e8861e8dcbf0452ae00ab06d5e301aa19df6e"
+artwork = "Tabler Icons 3.54.0"
+artwork_repo = "tabler/tabler-icons"
+artwork_commit = "b017fb60d39cdbbbac76cf318feb8b91cd9452df"
+artwork_sha256 = "b740a1d46122672da62833e97f7e7c8a13fa85cbc7445b584b297cc00dde93db"
+artwork_build = "@tabler/icons@3.54.0 (npm)"
+artwork_notes = "Includes 22 legacy SVG files retained by blade-tabler-icons from earlier Tabler releases."
+licenses = ["MIT"]
+rustdoc_example = "home"

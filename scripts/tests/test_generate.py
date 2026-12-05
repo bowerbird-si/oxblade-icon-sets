@@ -23,6 +23,13 @@ class SvgTests(unittest.TestCase):
             with self.subTest(value=value), self.assertRaisesRegex(ValueError, "opacity"):
                 generate.validate_svg("duotone", svg % value)
 
+    def test_accepts_only_plain_class_tokens(self):
+        svg = b'<svg xmlns="http://www.w3.org/2000/svg" class="%s"><path d="M1 2"/></svg>'
+        generate.validate_svg("tabler", svg % b"icon icon-tabler-filled icon-tabler-home")
+        for value in (b"", b"icon:variant", b"background:url(x)", b"a  b"):
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, "class"):
+                generate.validate_svg("tabler", svg % value)
+
     def test_rejects_features_outside_data_contract(self):
         for inner in (b"<script/>", b"<foreignObject/>", b"<path style='color:red'/>",
                       b"<image href='external.svg'/>", b"<path fill='url(#gradient)'/>",

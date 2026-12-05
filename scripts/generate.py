@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 TAG_NS = "{http://www.w3.org/2000/svg}"
 TAGS = {"svg", "circle", "ellipse", "g", "line", "path", "polygon", "polyline", "rect"}
 ATTRIBUTES = {
-    "aria-hidden", "clip-rule", "cx", "cy", "d", "data-slot", "fill", "fill-rule",
+    "aria-hidden", "class", "clip-rule", "cx", "cy", "d", "data-slot", "fill", "fill-rule",
     "height", "opacity", "points", "r", "rx", "ry", "stroke", "stroke-linecap", "stroke-linejoin",
     "stroke-width", "viewBox", "width", "x", "x1", "x2", "y", "y1", "y2",
 }
@@ -60,7 +60,10 @@ def validate_svg(key, data):
             strict = name in {"fill", "stroke", "clip-rule", "fill-rule", "stroke-linejoin", "stroke-linecap",
                               "aria-hidden", "data-slot"}
             pattern = r"[-#a-zA-Z0-9]+" if strict else r"[0-9a-zA-Z+. ,%\-\s]+"
-            if name == "opacity":
+            if name == "class":
+                # Preserve simple upstream CSS class names, not CSS declarations.
+                pattern = r"[a-zA-Z0-9_-]+(?: [a-zA-Z0-9_-]+)*"
+            elif name == "opacity":
                 # Phosphor duotone paths use a unitless alpha in [0, 1].
                 pattern = r"(?:0(?:\.[0-9]+)?|1(?:\.0+)?|\.[0-9]+)"
             if name not in ATTRIBUTES or not re.fullmatch(pattern, value):
@@ -153,6 +156,11 @@ def generate(name, spec, cache):
                "Consult the complete NOTICE when redistributing, including icons used under alternate names.")
               if name == "lucide" else "The artwork is MIT.")
     feather = "Feather: https://github.com/feathericons/feather\n" if name == "lucide" else ""
+    build = spec.get("artwork_build")
+    artwork_notes = spec.get("artwork_notes")
+    build_notice = f"Artwork distribution: {build}\n" if build else ""
+    extra_notice = f"{artwork_notes}\n" if artwork_notes else ""
+    readme_notes = f"{artwork_notes}\n\n" if artwork_notes else ""
     cargo = f'''[package]
 name = "{crate}"
 version = "{version}"
@@ -182,13 +190,13 @@ workspace = true
         "NOTICE": (f"{provenance}\n\n"
                    f"PHP source: https://github.com/{spec['repo']}/tree/{spec['commit']}\n"
                    f"Artwork: https://github.com/{spec['artwork_repo']}/tree/{spec['artwork_commit']}\n"
-                   f"{feather}Asset terms: {', '.join(ids)}\n\n"
+                   f"{build_notice}{extra_notice}{feather}Asset terms: {', '.join(ids)}\n\n"
                    "Original artwork notice:\n").encode() + artwork + b"\n\nPHP wrapper notice:\n" + wrapper,
         "README.md": (f"# {crate}\n\n{len(icons):,} SVGs from {provenance}, copied byte for byte from the "
                       f"[pinned PHP release](https://github.com/{spec['repo']}/tree/{spec['commit']}). "
                       f"Register the set with `icon_set!({crate.replace('-', '_')})` and use the "
                       f"`{spec['prefix']}-` prefix in oxblade-icons.\n\n"
-                      f"{rights} The generated Rust code is MIT. "
+                      f"{readme_notes}{rights} The generated Rust code is MIT. "
                       "See [NOTICE](NOTICE) and [LICENSES](LICENSES/) for the upstream terms and credits. "
                       "Include the relevant notices when redistributing the embedded assets.\n").encode(),
     }

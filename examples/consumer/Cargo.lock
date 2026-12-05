@@ -14,6 +14,7 @@ dependencies = [
  "oxblade-icons",
  "oxblade-lucide",
  "oxblade-phosphor",
+ "oxblade-tabler",
 ]
 
 [[package]]
@@ -27,4 +28,8 @@ version = "0.1.0"
 
 [[package]]
 name = "oxblade-phosphor"
+version = "0.1.0"
+
+[[package]]
+name = "oxblade-tabler"
 version = "0.1.0"

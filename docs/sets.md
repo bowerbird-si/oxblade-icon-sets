@@ -52,6 +52,33 @@ Icons come in six weights. Regular has no suffix, as in `phosphor-house`. The ot
 `phosphor-house-duotone`. Each weight has 1,512 icons. Duotone artwork preserves the opacity values
 in the source SVG.
 
+## Tabler: `oxblade-tabler`
+
+| | |
+| --- | --- |
+| Icons | 7,659 |
+| Source | [secondnetwork/blade-tabler-icons](https://github.com/secondnetwork/blade-tabler-icons) v3.54.0 |
+| Artwork | [Tabler Icons](https://github.com/tabler/tabler-icons) 3.54.0, plus retained legacy files |
+| Prefix | `tabler` |
+| Artwork licence | MIT |
+| Crate licence | MIT |
+
+Outline icons normally have no weight suffix, as in `tabler-home`. The two filled names
+`tabler-home-f` and `tabler-home-filled` resolve to identical artwork. Some outlines end in
+`-f` because F is part of the name, as in `tabler-letter-f`. The crate has 7,659 lookup keys,
+including filled aliases and 22 legacy files retained by the PHP set.
+
+PHP's default fallback is `tabler-section`. The Rust set does not enable it by default. To match
+the PHP helper's fallback, configure the set before registering it:
+
+```rust
+let set = oxblade_icons::icon_set!(oxblade_tabler).fallback("section");
+```
+
+Per-set Blade tags still require an exact icon name. The SVGs already carry Tabler's CSS classes.
+As in PHP, passing a custom class puts a second `class` attribute before the source one. Inline
+HTML uses the first, but the result is not valid standalone XML.
+
 ## Licences and notices
 
 Each crate packages:
