@@ -29,6 +29,9 @@ fn main() -> oxblade_icons::Result<()> {
     for (key, source) in oxblade_bootstrap_icons::ICONS {
         assert_eq!(icons.icon(&format!("bi-{key}"))?.to_html(), source.trim());
     }
+    let bootstrap = icons.svg("bi-alarm", "w-4", Attributes::new())?.to_html();
+    assert!(bootstrap.starts_with(r#"<svg class="w-4""#));
+    assert!(bootstrap.contains(r#"class="bi bi-alarm""#));
     assert!(icons.icon("bi-align-top")?.to_html().contains(r#"transform="matrix(1 0 0 -1 6 15)""#));
     assert!(icons.icon("bi-opencollective")?.to_html().contains(r#"fill-opacity=".4""#));
     Ok(())
