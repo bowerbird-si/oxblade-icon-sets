@@ -7,6 +7,10 @@ name = "oxblade-bootstrap-icons"
 version = "0.1.0"
 
 [[package]]
+name = "oxblade-feather"
+version = "0.1.0"
+
+[[package]]
 name = "oxblade-heroicons"
 version = "0.1.0"
 

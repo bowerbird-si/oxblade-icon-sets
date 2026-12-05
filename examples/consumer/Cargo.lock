@@ -7,6 +7,10 @@ name = "oxblade-bootstrap-icons"
 version = "0.1.0"
 
 [[package]]
+name = "oxblade-feather"
+version = "0.1.0"
+
+[[package]]
 name = "oxblade-heroicons"
 version = "0.1.0"
 
@@ -15,6 +19,7 @@ name = "oxblade-icon-sets-consumer"
 version = "0.0.0"
 dependencies = [
  "oxblade-bootstrap-icons",
+ "oxblade-feather",
  "oxblade-heroicons",
  "oxblade-icons",
  "oxblade-lucide",

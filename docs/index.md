@@ -1,6 +1,6 @@
 # oxblade-icon-sets
 
-Generated SVG icon sets for oxblade: Heroicons, Lucide, Phosphor, Tabler Icons and Bootstrap Icons as separate Rust data crates, for use with oxblade-icons.
+Use independently versioned Rust crates to render SVGs from pinned Blade icon sets with oxblade-icons.
 
 Each crate holds the SVG files of one pinned PHP icon package release, copied byte for byte, with the
 upstream licence notices. [oxblade-icons](https://github.com/bowerbird-si/oxblade-icons) renders them;

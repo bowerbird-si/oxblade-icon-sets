@@ -7,6 +7,7 @@ fn main() -> oxblade_icons::Result<()> {
         .set(icon_set!(oxblade_phosphor))
         .set(icon_set!(oxblade_tabler).fallback("section"))
         .set(icon_set!(oxblade_bootstrap_icons))
+        .set(icon_set!(oxblade_feather))
         .build()?;
     let svg = icons.svg("lucide-map-pin", "w-4", Attributes::new().decorative())?;
     println!("{svg}");
@@ -34,5 +35,9 @@ fn main() -> oxblade_icons::Result<()> {
     assert!(bootstrap.contains(r#"class="bi bi-alarm""#));
     assert!(icons.icon("bi-align-top")?.to_html().contains(r#"transform="matrix(1 0 0 -1 6 15)""#));
     assert!(icons.icon("bi-opencollective")?.to_html().contains(r#"fill-opacity=".4""#));
+    for (key, source) in oxblade_feather::ICONS {
+        assert_eq!(icons.icon(&format!("feathericon-{key}"))?.to_html(), source.trim());
+    }
+    assert!(!icons.has("feathericon-table"));
     Ok(())
 }

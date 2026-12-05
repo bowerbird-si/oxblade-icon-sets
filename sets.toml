@@ -93,3 +93,24 @@ artwork_commit = "ce0e49dd063243118a115f17ad1fe1fe7576d552"
 artwork_sha256 = "0fb3e11bd57e896c5a512afd64864d28a37de45d19835016c87ca1ad19ead969"
 licenses = ["MIT"]
 rustdoc_example = "alarm"
+
+[feather-icons]
+crate = "oxblade-feather"
+prefix = "feathericon"
+package = "brunocfalcao/blade-feather-icons"
+tag = "v6.0.4"
+repo = "brunocfalcao/blade-feather-icons"
+commit = "feec0b6bb4a4b57c0ec7f4614ab20573d4b8b338"
+archive_sha256 = "264715d28e4b1753597cc101653423695ca2d4add32e59782285d7c73fa7e6ca"
+roots = ["resources/svg"]
+count = 286
+wrapper_license = "LICENSE.md"
+wrapper_sha256 = "842a9b15616e50621f78e8c9797ad2e6c5a93f44438f66a8d14921b059ae3180"
+artwork = "Feather 4.29.2"
+artwork_repo = "feathericons/feather"
+artwork_commit = "1b002399e8758fb2bccea4d07312dc9e0f43dcb8"
+artwork_sha256 = "308028e93fcf84972523cdf6e616f73168546b4953895f516d01287f16fe7bee"
+artwork_build = "feather-icons@4.29.2 (npm)"
+artwork_notes = "The PHP release omits the upstream table icon."
+licenses = ["MIT"]
+rustdoc_example = "home"

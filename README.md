@@ -18,6 +18,7 @@ templates with the same names as in PHP, such as `heroicon-o-home`, `lucide-map-
 | `oxblade-phosphor` | 9,072 | [codeat3/blade-phosphor-icons](https://github.com/codeat3/blade-phosphor-icons) 2.4.0, Phosphor 2.1.1 | `phosphor` | MIT |
 | `oxblade-tabler` | 7,659 | [secondnetwork/blade-tabler-icons](https://github.com/secondnetwork/blade-tabler-icons) v3.54.0, Tabler Icons 3.54.0 and legacy files | `tabler` | MIT |
 | `oxblade-bootstrap-icons` | 2,078 | [davidhsianturi/blade-bootstrap-icons](https://github.com/davidhsianturi/blade-bootstrap-icons) v2.2.0, Bootstrap Icons 1.13.1 | `bi` | MIT |
+| `oxblade-feather` | 286 | [brunocfalcao/blade-feather-icons](https://github.com/brunocfalcao/blade-feather-icons) v6.0.4, Feather 4.29.2 | `feathericon` | MIT |
 
 The crates are versioned independently, so updating one set doesn't touch the others. They have no
 dependencies, no build script and no runtime file reads.
@@ -60,6 +61,7 @@ are generated.
 | Crate | Framework | MSRV |
 | --- | --- | --- |
 | `oxblade-bootstrap-icons` | none | 1.99 |
+| `oxblade-feather` | none | 1.99 |
 | `oxblade-heroicons` | none | 1.99 |
 | `oxblade-lucide` | none | 1.99 |
 | `oxblade-phosphor` | none | 1.99 |
@@ -82,6 +84,8 @@ sure, open an issue first.
 
 ## Credits
 
+- [Feather](https://github.com/feathericons/feather), MIT, through
+  [brunocfalcao/blade-feather-icons](https://github.com/brunocfalcao/blade-feather-icons) (MIT).
 - [Bootstrap Icons](https://github.com/twbs/icons), MIT, through
   [davidhsianturi/blade-bootstrap-icons](https://github.com/davidhsianturi/blade-bootstrap-icons) (MIT).
 - [Tabler Icons](https://github.com/tabler/tabler-icons), MIT, through
@@ -97,7 +101,7 @@ sure, open an issue first.
 Each crate packages the full notices in its `NOTICE` file and the licence texts in `LICENSES/`:
 [oxblade-heroicons](crates/oxblade-heroicons/NOTICE), [oxblade-lucide](crates/oxblade-lucide/NOTICE)
 [oxblade-phosphor](crates/oxblade-phosphor/NOTICE) [oxblade-tabler](crates/oxblade-tabler/NOTICE),
-and [oxblade-bootstrap-icons](crates/oxblade-bootstrap-icons/NOTICE).
+[oxblade-bootstrap-icons](crates/oxblade-bootstrap-icons/NOTICE) and [oxblade-feather](crates/oxblade-feather/NOTICE).
 Include them when you redistribute the artwork. The generated Rust code is MIT.
 
 ## Status and licence

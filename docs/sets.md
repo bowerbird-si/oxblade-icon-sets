@@ -94,6 +94,22 @@ Names match blade-bootstrap-icons, including `bi-alarm` and `bi-alarm-fill`. The
 are separate 16 px SVGs. Bootstrap Icons, like Tabler, embed CSS classes in the SVG source.
 When passing a custom class, use the inline HTML rendering behavior described above.
 
+## Feather: `oxblade-feather`
+
+| | |
+| --- | --- |
+| Icons | 286 |
+| Source | [brunocfalcao/blade-feather-icons](https://github.com/brunocfalcao/blade-feather-icons) v6.0.4 |
+| Artwork | [Feather](https://github.com/feathericons/feather) 4.29.2 |
+| Prefix | `feathericon` |
+| Artwork licence | MIT |
+| Crate licence | MIT |
+
+Names match the PHP set's default prefix, for example `feathericon-home`. The PHP release doesn't
+ship Feather's `table` icon, so the crate omits it too. Source SVGs carry their own CSS classes.
+For a custom prefix, register the table using
+[`IconSet::from_static`](https://docs.rs/oxblade-icons/0.1.0/oxblade_icons/struct.IconSet.html#method.from_static).
+
 ## Licences and notices
 
 Each crate packages:
