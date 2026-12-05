@@ -1,6 +1,6 @@
 # Icon gallery
 
-Preview Heroicons and Lucide glyphs from both released crates, copy exact Blade icon names, and jump to the complete name indexes and licence notices.
+Preview Heroicons and Lucide glyphs, copy exact Blade icon names, and jump to the complete name indexes and licence notices.
 
 Every SVG below is embedded directly from the pinned files shipped in `oxblade-heroicons` (1,288 icons) and `oxblade-lucide` (2,283 icons, excluding Lucide Lab). Each glyph inherits the surrounding text colour (`currentColor`) in both light and dark themes, matching how [oxblade-icons](https://github.com/bowerbird-si/oxblade-icons) renders inline SVGs.
 
