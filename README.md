@@ -42,6 +42,7 @@ fn main() -> oxblade_icons::Result<()> {
 
 It prints Lucide's `map-pin` SVG with `aria-hidden="true" class="w-4"` added to the `<svg>` tag.
 `icon_set!` takes one set crate per call; add `.set(icon_set!(oxblade_heroicons))` for a second set.
+CI builds and runs a [standalone consumer](examples/consumer) with both crates and a pinned renderer.
 
 ## Installation and configuration
 
@@ -87,4 +88,6 @@ Include them when you redistribute the artwork. The generated Rust code is MIT.
 
 ## Status and licence
 
-Maintenance status: active. MIT licensed, see [LICENSE](LICENSE).
+Maintenance status: active. The Rust code is MIT, see [LICENSE](LICENSE). The artwork keeps its own
+terms. Consult each crate's full notice when redistributing icons, including when using alternate
+names.

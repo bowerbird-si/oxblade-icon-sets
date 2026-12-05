@@ -42,7 +42,8 @@ Each crate packages:
 - `svg.sha256`: the SHA-256 of every SVG file.
 
 The Rust code that the generator writes is MIT. The artwork keeps its own terms. If you redistribute
-the artwork, for example in a binary or a web page you ship, include the notices.
+the artwork, for example in a binary or a web page you ship, include the full notices even for icons
+used under alternate names.
 
 At run time, oxblade-icons exposes the same text: `Icons::notices()` returns each registered set's
 notice, and `IconSet::provenance()` returns its source line, for example

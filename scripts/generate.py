@@ -146,7 +146,8 @@ def generate(name, spec, cache):
     expression = " AND ".join(["MIT", *sorted(set(ids) - {"MIT"})])
     provenance = f"{spec['package']} {spec['tag']} ({spec['artwork']})"
     ls = ", ".join(json.dumps(i) for i in ids)
-    rights = ("The artwork is ISC except for the Feather-derived icons listed in NOTICE, which are MIT."
+    rights = (("The Lucide artwork carries ISC and the Feather-derived artwork carries MIT. "
+               "Consult the complete NOTICE when redistributing, including icons used under alternate names.")
               if name == "lucide" else "The artwork is MIT.")
     feather = "Feather: https://github.com/feathericons/feather\n" if name == "lucide" else ""
     cargo = f'''[package]
