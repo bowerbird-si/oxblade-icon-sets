@@ -1,0 +1,240 @@
+#!/usr/bin/env python3
+"""Generate reviewed SVG data crates from pinned PHP releases."""
+import argparse
+import hashlib
+import io
+import json
+from pathlib import Path, PurePosixPath
+import re
+import tarfile
+import tomllib
+import urllib.request
+import xml.etree.ElementTree as ET
+
+ROOT = Path(__file__).resolve().parents[1]
+TAG_NS = "{http://www.w3.org/2000/svg}"
+TAGS = {"svg", "circle", "ellipse", "g", "line", "path", "polygon", "polyline", "rect"}
+ATTRIBUTES = {
+    "aria-hidden", "clip-rule", "cx", "cy", "d", "data-slot", "fill", "fill-rule",
+    "height", "points", "r", "rx", "ry", "stroke", "stroke-linecap", "stroke-linejoin",
+    "stroke-width", "viewBox", "width", "x", "x1", "x2", "y", "y1", "y2",
+}
+KEY = re.compile(r"[a-z0-9][a-z0-9_-]*(/[a-z0-9][a-z0-9_-]*)*")
+LIMIT = 25_000_000
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def checked(data, expected, description):
+    if sha(data) != expected:
+        raise ValueError(f"{description}: SHA-256 differs from reviewed source")
+    return data
+
+
+def download(url, cached=None):
+    if cached is not None:
+        data = cached.read_bytes()
+    else:
+        with urllib.request.urlopen(url, timeout=30) as response:
+            data = response.read(LIMIT + 1)
+    if len(data) > LIMIT:
+        raise ValueError(f"{url}: download exceeds size limit")
+    return data
+
+
+def validate_svg(key, data):
+    text = data.decode("utf-8")
+    if "<!" in text or "<?" in text:
+        raise ValueError(f"{key}: declarations, comments and processing instructions are not allowed")
+    root = ET.fromstring(text)
+    if root.tag != TAG_NS + "svg":
+        raise ValueError(f"{key}: missing an SVG root")
+    for node in root.iter():
+        if not node.tag.startswith(TAG_NS) or node.tag.removeprefix(TAG_NS) not in TAGS:
+            raise ValueError(f"{key}: unexpected element {node.tag!r}")
+        if (node.text or "").strip() or (node.tail or "").strip():
+            raise ValueError(f"{key}: unexpected character data")
+        for name, value in node.attrib.items():
+            strict = name in {"fill", "stroke", "clip-rule", "fill-rule", "stroke-linejoin", "stroke-linecap",
+                              "aria-hidden", "data-slot"}
+            pattern = r"[-#a-zA-Z0-9]+" if strict else r"[0-9a-zA-Z+. ,%\-\s]+"
+            if name not in ATTRIBUTES or not re.fullmatch(pattern, value):
+                raise ValueError(f"{key}: unexpected attribute or value for {name!r}")
+
+
+def load(name, spec, cache):
+    commit = spec["commit"]
+    archive = checked(
+        download(f"https://codeload.github.com/{spec['repo']}/tar.gz/{commit}",
+                 cache / f"{spec['package'].split('/')[-1]}-{spec['tag']}.tar.gz" if cache else None),
+        spec["archive_sha256"], spec["package"],
+    )
+    artwork = checked(
+        download(f"https://raw.githubusercontent.com/{spec['artwork_repo']}/{spec['artwork_commit']}/LICENSE",
+                 cache / f"{name}-LICENSE" if cache else None),
+        spec["artwork_sha256"], spec["artwork_repo"],
+    )
+    allowed = {"MIT", "ISC", "CC0-1.0", "CC-BY-4.0", "OFL-1.1"}
+    ids = spec["licenses"]
+    if not ids or len(ids) != len(set(ids)) or not set(ids) <= allowed:
+        raise ValueError(f"{name}: unsupported or duplicate licence")
+    if set(ids) & {"CC-BY-4.0", "OFL-1.1"}:
+        raise ValueError(f"{name}: add reviewed set-specific attribution handling before generating")
+    files = {}
+    seen = set()
+    with tarfile.open(fileobj=io.BytesIO(archive), mode="r:gz") as tree:
+        for member in tree:
+            parts = PurePosixPath(member.name).parts
+            if len(parts) < 2:
+                continue
+            if member.name.startswith("/") or ".." in parts:
+                raise ValueError(f"{member.name}: unsafe archive path")
+            rel = "/".join(parts[1:])
+            if rel in seen:
+                raise ValueError(f"{rel}: duplicate archive path")
+            seen.add(rel)
+            if member.isdir():
+                continue
+            if (not member.isfile()) or member.size > LIMIT:
+                raise ValueError(f"{rel}: unsupported archive entry")
+            if rel == spec["wrapper_license"] or (
+                    rel.endswith(".svg") and any(rel.startswith(root + "/") for root in spec["roots"])):
+                source = tree.extractfile(member)
+                if source is None:
+                    raise ValueError(f"{rel}: could not read archive member")
+                files[rel] = source.read()
+    wrapper = checked(files[spec["wrapper_license"]], spec["wrapper_sha256"], spec["package"] + " licence")
+    icons = {}
+    for root in spec["roots"]:  # PHP uses the first path containing the matching icon
+        prefix = root + "/"
+        for path, data in files.items():
+            if not path.startswith(prefix) or not path.endswith(".svg"):
+                continue
+            key = path.removeprefix(prefix).removesuffix(".svg")
+            if not KEY.fullmatch(key):
+                raise ValueError(f"{path}: invalid icon name")
+            validate_svg(key, data)
+            icons.setdefault(key, data)
+    if len(icons) != spec["count"]:
+        raise ValueError(f"{name}: expected {spec['count']} icons, got {len(icons)}")
+    return icons, artwork, wrapper
+
+
+def generate(name, spec, cache):
+    icons, artwork, wrapper = load(name, spec, cache)
+    crate = spec["crate"]
+    dest = ROOT / "crates" / crate
+    manifest = dest / "Cargo.toml"
+    version = tomllib.loads(manifest.read_text())["package"]["version"] if manifest.is_file() else "0.1.0"
+    ids = spec["licenses"]
+    expression = " AND ".join(["MIT", *sorted(set(ids) - {"MIT"})])
+    provenance = f"{spec['package']} {spec['tag']} ({spec['artwork']})"
+    ls = ", ".join(json.dumps(i) for i in ids)
+    rights = ("The artwork is ISC except for the Feather-derived icons listed in NOTICE, which are MIT."
+              if name == "lucide" else "The artwork is MIT.")
+    feather = "Feather: https://github.com/feathericons/feather\n" if name == "lucide" else ""
+    cargo = f'''[package]
+name = "{crate}"
+version = "{version}"
+description = "SVG icons from {spec['artwork']} for oxblade."
+documentation = "https://docs.rs/{crate}"
+readme = "README.md"
+keywords = ["svg", "icons", "{name}", "oxblade"]
+categories = ["no-std", "web-programming"]
+include = ["src/**", "svg/**", "LICENSE", "LICENSES/**", "NOTICE", "README.md", "CHANGELOG.md", "svg.sha256", "Cargo.toml"]
+license = "{expression}"
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+
+[package.metadata.kit-icon-data]
+licenses = [{ls}]
+
+[lints]
+workspace = true
+'''
+    files = {
+        "Cargo.toml": cargo.encode(),
+        "LICENSE": (ROOT / "LICENSE").read_bytes(),
+        "LICENSES/php-wrapper-MIT.txt": wrapper,
+        "NOTICE": (f"{provenance}\n\n"
+                   f"PHP source: https://github.com/{spec['repo']}/tree/{spec['commit']}\n"
+                   f"Artwork: https://github.com/{spec['artwork_repo']}/tree/{spec['artwork_commit']}\n"
+                   f"{feather}Asset terms: {', '.join(ids)}\n\n"
+                   "Original artwork notice:\n").encode() + artwork + b"\n\nPHP wrapper notice:\n" + wrapper,
+        "README.md": (f"# {crate}\n\n{len(icons):,} SVGs from {provenance}, copied byte for byte from the "
+                      f"[pinned PHP release](https://github.com/{spec['repo']}/tree/{spec['commit']}). "
+                      f"Register the set with `icon_set!({crate.replace('-', '_')})` and use the "
+                      f"`{spec['prefix']}-` prefix in oxblade-icons.\n\n"
+                      f"{rights} The generated Rust code is MIT. "
+                      "See [NOTICE](NOTICE) and [LICENSES](LICENSES/) for the upstream terms and credits. "
+                      "Include the relevant notices when redistributing the embedded assets.\n").encode(),
+    }
+    for id_ in ids:
+        if id_ == "MIT" and "ISC" in ids:
+            marker = b"The MIT License (MIT) (for the icons listed above)"
+            if marker not in artwork:
+                raise ValueError(f"{name}: missing Feather MIT section")
+            files[f"LICENSES/{id_}.txt"] = artwork[artwork.index(marker):]
+        else:
+            files[f"LICENSES/{id_}.txt"] = artwork
+
+    code = [f"//! {spec['artwork']} SVGs. Generated by scripts/generate.py from {provenance}.",
+            "#![no_std]", "#![forbid(unsafe_code)]", "",
+            "/// Version of the generated icon data format.", "pub const FORMAT: u32 = 1;",
+            "/// Registry set name.", f"pub const NAME: &str = {json.dumps(name)};",
+            "/// Prefix for Blade Icons lookup and components.", f"pub const PREFIX: &str = {json.dumps(spec['prefix'])};",
+            "/// Pinned PHP package and artwork versions.", f"pub const SOURCE: &str = {json.dumps(provenance)};",
+            "/// SPDX terms applying to this crate.", f"pub const LICENSE: &str = {json.dumps(expression)};",
+            "/// Combined upstream notices.", 'pub const NOTICE: &str = include_str!("../NOTICE");', "",
+            "/// Sorted relative icon lookup keys and the original SVG text.", "#[rustfmt::skip]", "pub static ICONS: &[(&str, &str)] = &["]
+    hashes = []
+    for key, data in sorted(icons.items()):
+        path = f"svg/{key}.svg"
+        files[path] = data
+        code.append(f'    ("{key}", include_str!("../{path}")),')
+        hashes.append(f"{sha(data)}  {path}")
+    code.append("];")
+    files["src/lib.rs"] = ("\n".join(code) + "\n").encode()
+    files["svg.sha256"] = ("\n".join(hashes) + "\n").encode()
+    return dest, files
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("sets", nargs="*")
+    parser.add_argument("--archive-cache", type=Path, help="directory with the pinned archives and artwork licences")
+    parser.add_argument("--check", action="store_true", help="compare generated files without writing")
+    args = parser.parse_args()
+    config = tomllib.loads((ROOT / "sets.toml").read_text())
+    selected = args.sets or list(config)
+    unknown = set(selected) - set(config)
+    if unknown:
+        parser.error(f"unknown sets: {', '.join(sorted(unknown))}")
+    # Resolve and validate all selected inputs before writing any crate.
+    outputs = [generate(name, config[name], args.archive_cache) for name in selected]
+    for dest, files in outputs:
+        dirs = (dest / "src", dest / "svg", dest / "LICENSES")
+        extra = {path for base in dirs for path in base.rglob("*")
+                 if path.is_file() and path.relative_to(dest).as_posix() not in files}
+        changed = [rel for rel, data in files.items()
+                   if not (dest / rel).is_file() or (dest / rel).read_bytes() != data]
+        if args.check:
+            if extra or changed:
+                raise SystemExit(f"{dest.name}: {len(changed)} missing or changed and {len(extra)} obsolete files")
+        else:
+            for path in extra:
+                path.unlink()
+            for rel in changed:
+                path = dest / rel
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(files[rel])
+        print(f"{dest.name}: verified {sum(p.endswith('.svg') for p in files)} SVGs")
+
+
+if __name__ == "__main__":
+    main()

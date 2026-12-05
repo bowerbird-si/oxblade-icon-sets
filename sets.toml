@@ -1,0 +1,36 @@
+# The PHP release commit, archive checksum, and original asset licence are reviewed together.
+[heroicons]
+crate = "oxblade-heroicons"
+prefix = "heroicon"
+package = "blade-ui-kit/blade-heroicons"
+tag = "2.7.0"
+repo = "driesvints/blade-heroicons"
+commit = "66fa8ba09dba12e0cdb410b8cb94f3b890eca440"
+archive_sha256 = "d09b2c7ab06a3ef092d009749b8de1f253f72eaf2e26676dee955a2aaecd3e70"
+roots = ["resources/svg"]
+count = 1288
+wrapper_license = "LICENSE.md"
+wrapper_sha256 = "c2a2aaefbcf037994622c957747560fa09a3585b9cde8f32ba658ab56d8787cd"
+artwork = "Heroicons 2.2.0"
+artwork_repo = "tailwindlabs/heroicons"
+artwork_commit = "0435d4ca364a608cc75e2f8683d374e55abbae26"
+artwork_sha256 = "60e0b68c0f35c078eef3a5d29419d0b03ff84ec1df9c3f9d6e39a519a5ae7985"
+licenses = ["MIT"]
+
+[lucide]
+crate = "oxblade-lucide"
+prefix = "lucide"
+package = "mallardduck/blade-lucide-icons"
+tag = "2.0.38"
+repo = "mallardduck/blade-lucide-icons"
+commit = "f2e8884db38d1210751bb9d8c08271563bfc51a5"
+archive_sha256 = "e17767d0215bcae55e9716cef2f45cf010368f2daf46e32880e486604be5bdaf"
+roots = ["resources/svg/icons"]
+count = 2283
+wrapper_license = "LICENSE.md"
+wrapper_sha256 = "0542258dba7d87702049db7f12d6759473ab5a06eaf764d8b4fcf37188650926"
+artwork = "Lucide 1.66.0"
+artwork_repo = "lucide-icons/lucide"
+artwork_commit = "a630cec77eac6568b989e87e4947a8bfe45caacd"
+artwork_sha256 = "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57"
+licenses = ["ISC", "MIT"]

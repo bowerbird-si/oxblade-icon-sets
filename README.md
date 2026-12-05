@@ -1,0 +1,90 @@
+# oxblade-icon-sets
+
+<!-- kit:badges -->
+[![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/oxblade-icon-sets/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/oxblade-icon-sets/actions/workflows/ci.yml) [![status: pre-release](https://img.shields.io/badge/status-pre--release-orange?style=flat)](#status-and-licence) [![docs](https://img.shields.io/badge/docs-guide-blue?style=flat&logo=readthedocs)](docs/index.md) [![MSRV 1.99](https://img.shields.io/badge/MSRV-1.99-blue?style=flat&logo=rust)](#compatibility) [![unsafe forbidden](https://img.shields.io/badge/unsafe-forbidden-brightgreen?style=flat&logo=rust)](https://github.com/rust-secure-code/safety-dance/)
+<!-- /kit:badges -->
+
+Generated SVG icon sets for oxblade.
+
+Each set is its own data crate: the original SVG files from a pinned release of the PHP icon package,
+copied byte for byte, plus their licence notices. Register a set with
+[oxblade-icons](https://github.com/bowerbird-si/oxblade-icons) and render it from Rust or oxblade
+templates with the same names as in PHP, such as `heroicon-o-home` and `lucide-map-pin`.
+
+| Crate | Icons | Source | Prefix | Artwork licence |
+| --- | --- | --- | --- | --- |
+| `oxblade-heroicons` | 1,288 | [blade-ui-kit/blade-heroicons](https://github.com/driesvints/blade-heroicons) 2.7.0, Heroicons 2.2.0 | `heroicon` | MIT |
+| `oxblade-lucide` | 2,283 | [mallardduck/blade-lucide-icons](https://github.com/mallardduck/blade-lucide-icons) 2.0.38, Lucide 1.66.0 | `lucide` | ISC, with MIT for icons derived from Feather |
+
+The crates are versioned independently, so updating one set doesn't touch the other. They have no
+dependencies, no build script and no runtime file reads.
+
+**Status:** in development, not released yet. Install the crates from Git until the first release.
+
+## Quick start
+
+```toml
+[dependencies]
+oxblade-icons = { git = "https://github.com/bowerbird-si/oxblade-icons" }
+oxblade-lucide = { git = "https://github.com/bowerbird-si/oxblade-icon-sets" }
+```
+
+```rust
+use oxblade_icons::{Attributes, Icons, icon_set};
+
+fn main() -> oxblade_icons::Result<()> {
+    let icons = Icons::builder().set(icon_set!(oxblade_lucide)).build()?;
+    let svg = icons.svg("lucide-map-pin", "w-4", Attributes::new().decorative())?;
+    println!("{svg}");
+    Ok(())
+}
+```
+
+It prints Lucide's `map-pin` SVG with `aria-hidden="true" class="w-4"` added to the `<svg>` tag.
+`icon_set!` takes one set crate per call; add `.set(icon_set!(oxblade_heroicons))` for a second set.
+
+## Installation and configuration
+
+Add only the crates you use. Rendering, defaults, fallbacks and the Blade integration belong to
+oxblade-icons; see [its guide](https://github.com/bowerbird-si/oxblade-icons/blob/main/docs/index.md).
+This repository's [guide](docs/index.md) covers the sets themselves: names, licences and how the crates
+are generated.
+
+## Compatibility
+
+<!-- kit:compatibility -->
+| Crate | Framework | MSRV |
+| --- | --- | --- |
+| `oxblade-heroicons` | none | 1.99 |
+| `oxblade-lucide` | none | 1.99 |
+<!-- /kit:compatibility -->
+
+The set crates are `no_std` and export data format 1, which oxblade-icons' `icon_set!` checks at
+compile time.
+
+<!-- kit:counts -->
+0 tests (counted by `kit readme`)
+<!-- /kit:counts -->
+
+## Contributing
+
+Issues and pull requests are welcome, of any size: bug reports, failing test cases, docs fixes, new
+features. Contributions written with AI coding agents are welcome too; please say what you checked. Run
+`scripts/kit ci` before opening a pull request, and see [CONTRIBUTING.md](CONTRIBUTING.md). If you aren't
+sure, open an issue first.
+
+## Credits
+
+- [Heroicons](https://github.com/tailwindlabs/heroicons) by Tailwind Labs, MIT, through
+  [blade-ui-kit/blade-heroicons](https://github.com/driesvints/blade-heroicons) (MIT).
+- [Lucide](https://github.com/lucide-icons/lucide), ISC, through
+  [mallardduck/blade-lucide-icons](https://github.com/mallardduck/blade-lucide-icons) (MIT). Some Lucide
+  icons derive from [Feather](https://github.com/feathericons/feather), MIT; the list is in the notice.
+
+Each crate packages the full notices in its `NOTICE` file and the licence texts in `LICENSES/`:
+[oxblade-heroicons](crates/oxblade-heroicons/NOTICE) and [oxblade-lucide](crates/oxblade-lucide/NOTICE).
+Include them when you redistribute the artwork. The generated Rust code is MIT.
+
+## Status and licence
+
+Maintenance status: active. MIT licensed, see [LICENSE](LICENSE).
