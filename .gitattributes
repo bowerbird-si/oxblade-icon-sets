@@ -1,0 +1,9 @@
+# Keep source and shell entry points on LF even with core.autocrlf enabled.
+* text=auto eol=lf
+
+# These files are copied verbatim. Keep upstream line endings, including CRLF.
+LICENSE -text
+crates/*/LICENSE -text
+crates/*/LICENSES/** -text
+crates/*/NOTICE -text
+crates/*/svg/** -text

@@ -17,11 +17,17 @@ happened. A failing test on its own is welcome too.
 ## Run the checks
 
 ```sh
-scripts/kit ci          # everything CI runs
-scripts/kit ci --list   # the steps; run one with scripts/kit ci <step>
+scripts/kit ci          # package-kit checks
+scripts/kit ci --list   # the kit steps; run one with scripts/kit ci <step>
+python3 -m unittest discover -s scripts/tests
+python3 scripts/generate.py --check
+cargo +1.99.0 run --locked --manifest-path examples/consumer/Cargo.toml
 ```
 
-You need git, Python 3.11 or newer and Rust (with rustup).
+The last three commands are the separate **Generated sets** workflow. It tests the generator,
+compares generated files with pinned inputs and runs a consumer that registers the sets.
+Before a release, verify both workflows on the release commit. You need git, Python 3.11 or newer
+and Rust 1.99.0 (with rustup).
 
 ## Commits and pull requests
 
