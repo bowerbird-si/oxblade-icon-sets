@@ -111,6 +111,34 @@ handle custom classes [the same way as Tabler](#tabler-oxblade-tabler).
 For a custom prefix, register the table using
 [`IconSet::from_static`](https://docs.rs/oxblade-icons/0.1.0/oxblade_icons/struct.IconSet.html#method.from_static).
 
+## Free solid, regular and brand icons: `oxblade-fa`
+
+| | |
+| --- | --- |
+| Icons | 2,888 (2,002 solid, 274 regular, 612 brands) |
+| Source | [owenvoke/blade-fontawesome](https://github.com/owenvoke/blade-fontawesome) v3.3.1 |
+| Artwork | [Font Awesome Free](https://github.com/FortAwesome/Font-Awesome) 7.3.1 by Fonticons, Inc., plus five legacy files |
+| Prefixes | `fas` (solid), `far` (regular), `fab` (brands) |
+| Artwork licence | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| Crate licence | `MIT AND CC-BY-4.0` |
+
+Register the styles you need with `icon_set!(oxblade_fa::solid)`, `icon_set!(oxblade_fa::regular)`
+and `icon_set!(oxblade_fa::brands)`. Names match the PHP wrapper, for example `fas-house`,
+`far-bell` and `fab-github`. The crate has no Pro icons or font files.
+
+The PHP package rewrites the upstream markup. It also retains five icons removed from the current
+artwork release. The crate copies the PHP files without changes and preserves their original
+attribution comments. See [NOTICE](../crates/oxblade-fa/NOTICE) for the five legacy files and full
+credits. When redistributing the SVGs, retain the comments and notices. If your build removes comments,
+for example when minifying or rasterizing, include credit and the licence link in your own notices and
+indicate any changes you made:
+
+> Icons from [Font Awesome Free](https://fontawesome.com/) by Fonticons, Inc., licensed under
+> [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). SVG markup from blade-fontawesome.
+
+Brand icons are trademarks of their respective owners. Font Awesome asks that they be used only to
+represent the company, product or service they refer to.
+
 ## Licences and notices
 
 Each crate packages:

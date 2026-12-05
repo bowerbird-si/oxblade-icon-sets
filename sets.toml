@@ -114,3 +114,52 @@ artwork_build = "feather-icons@4.29.2 (npm)"
 artwork_notes = "The PHP release omits the upstream table icon."
 licenses = ["MIT"]
 rustdoc_example = "home"
+
+[fa]
+crate = "oxblade-fa"
+description = "Font Awesome Free icons for oxblade"
+package = "owenvoke/blade-fontawesome"
+tag = "v3.3.1"
+repo = "owenvoke/blade-fontawesome"
+commit = "e1f679a1da22e75bdad9fe19865c3b0bff83c5e3"
+archive_sha256 = "29b3d39d4987714aecc064ccf338f18bef3665bc1f65f21ecc1d9d02cdcb38d6"
+roots = ["resources/svg"]
+count = 2888
+wrapper_license = "LICENSE.md"
+wrapper_sha256 = "331f5d8dbce38c29a4c7194e5d92ba888f827607bafca8c3bcd868d6203a9c12"
+artwork = "Font Awesome Free 7.3.1"
+artwork_repo = "FortAwesome/Font-Awesome"
+artwork_commit = "14c65a3747d0f3b751f15831fc719236aea8729d"
+artwork_license = "LICENSE.txt"
+artwork_sha256 = "20c6f40715a567c97b80f6944beb8bb325835cab47ea7dcab89ee3b8e077eced"
+artwork_notes = "The PHP wrapper rewrites the upstream markup. It retains solid/vector-square (6.7.2), regular/notdef (6.1.2), brands/tripadvisor (5.15.3), brands/penny-arcade and brands/acquisitions-incorporated (5.15.4). Our copy preserves each PHP SVG and its attribution comment."
+legalcode_sha256 = "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411"
+licenses = ["CC-BY-4.0"]
+attribution_comments = [
+    '<!-- Font Awesome Free 5.15.3 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) -->',
+    '<!-- Font Awesome Free 5.15.4 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) -->',
+    '<!--! Font Awesome Free 6.1.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. -->',
+    '<!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. -->',
+    '<!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. -->',
+]
+
+[[fa.parts]]
+module = "solid"
+name = "fontawesome-solid"
+prefix = "fas"
+count = 2002
+rustdoc_example = "house"
+
+[[fa.parts]]
+module = "regular"
+name = "fontawesome-regular"
+prefix = "far"
+count = 274
+rustdoc_example = "bell"
+
+[[fa.parts]]
+module = "brands"
+name = "fontawesome-brands"
+prefix = "fab"
+count = 612
+rustdoc_example = "github"

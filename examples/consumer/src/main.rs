@@ -8,6 +8,9 @@ fn main() -> oxblade_icons::Result<()> {
         .set(icon_set!(oxblade_tabler).fallback("section"))
         .set(icon_set!(oxblade_bootstrap_icons))
         .set(icon_set!(oxblade_feather))
+        .set(icon_set!(oxblade_fa::solid))
+        .set(icon_set!(oxblade_fa::regular))
+        .set(icon_set!(oxblade_fa::brands))
         .build()?;
     let svg = icons.svg("lucide-map-pin", "w-4", Attributes::new().decorative())?;
     println!("{svg}");
@@ -39,5 +42,17 @@ fn main() -> oxblade_icons::Result<()> {
         assert_eq!(icons.icon(&format!("feathericon-{key}"))?.to_html(), source.trim());
     }
     assert!(!icons.has("feathericon-table"));
+    for (prefix, sources) in [
+        ("fas", oxblade_fa::solid::ICONS),
+        ("far", oxblade_fa::regular::ICONS),
+        ("fab", oxblade_fa::brands::ICONS),
+    ] {
+        for (key, source) in sources {
+            assert_eq!(icons.icon(&format!("{prefix}-{key}"))?.to_html(), source.trim());
+        }
+    }
+    let brand = icons.svg("fab-github", "w-4", Attributes::new())?.to_html();
+    assert!(brand.contains("<!--! Font Awesome Free 7.3.1"));
+    assert_eq!(icons.notices().filter(|n| n.title == oxblade_fa::SOURCE).count(), 1);
     Ok(())
 }

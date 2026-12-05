@@ -19,6 +19,7 @@ templates with the same names as in PHP, such as `heroicon-o-home`, `lucide-map-
 | `oxblade-tabler` | 7,659 | [secondnetwork/blade-tabler-icons](https://github.com/secondnetwork/blade-tabler-icons) v3.54.0, Tabler Icons 3.54.0 and legacy files | `tabler` | MIT |
 | `oxblade-bootstrap-icons` | 2,078 | [davidhsianturi/blade-bootstrap-icons](https://github.com/davidhsianturi/blade-bootstrap-icons) v2.2.0, Bootstrap Icons 1.13.1 | `bi` | MIT |
 | `oxblade-feather` | 286 | [brunocfalcao/blade-feather-icons](https://github.com/brunocfalcao/blade-feather-icons) v6.0.4, Feather 4.29.2 | `feathericon` | MIT |
+| `oxblade-fa` | 2,888 | [owenvoke/blade-fontawesome](https://github.com/owenvoke/blade-fontawesome) v3.3.1, Font Awesome Free 7.3.1 and five legacy files | `fas`, `far`, `fab` | CC BY 4.0 |
 
 The crates are versioned independently, so updating one set doesn't touch the others. They have no
 dependencies, no build script and no runtime file reads.
@@ -45,7 +46,8 @@ fn main() -> oxblade_icons::Result<()> {
 ```
 
 It prints Lucide's `map-pin` SVG with `aria-hidden="true" class="w-4"` added to the `<svg>` tag.
-`icon_set!` takes one set crate per call; add `.set(icon_set!(oxblade_heroicons))` for a second set.
+`icon_set!` takes one set per call. Add `.set(icon_set!(oxblade_heroicons))` for a second set.
+The `oxblade-fa` crate exposes one set per style.
 CI builds and runs a [standalone consumer](examples/consumer) with the set crates and a pinned renderer.
 
 ## Installation and configuration
@@ -61,6 +63,7 @@ are generated.
 | Crate | Framework | MSRV |
 | --- | --- | --- |
 | `oxblade-bootstrap-icons` | none | 1.99 |
+| `oxblade-fa` | none | 1.99 |
 | `oxblade-feather` | none | 1.99 |
 | `oxblade-heroicons` | none | 1.99 |
 | `oxblade-lucide` | none | 1.99 |
@@ -86,6 +89,8 @@ sure, open an issue first.
 
 - [Feather](https://github.com/feathericons/feather), MIT, through
   [brunocfalcao/blade-feather-icons](https://github.com/brunocfalcao/blade-feather-icons) (MIT).
+- [Font Awesome Free](https://github.com/FortAwesome/Font-Awesome) by Fonticons, Inc., CC BY 4.0
+  for the icons, through [owenvoke/blade-fontawesome](https://github.com/owenvoke/blade-fontawesome) (MIT).
 - [Bootstrap Icons](https://github.com/twbs/icons), MIT, through
   [davidhsianturi/blade-bootstrap-icons](https://github.com/davidhsianturi/blade-bootstrap-icons) (MIT).
 - [Tabler Icons](https://github.com/tabler/tabler-icons), MIT, through
@@ -101,7 +106,7 @@ sure, open an issue first.
 Each crate packages the full notices in its `NOTICE` file and the licence texts in `LICENSES/`:
 [oxblade-heroicons](crates/oxblade-heroicons/NOTICE), [oxblade-lucide](crates/oxblade-lucide/NOTICE)
 [oxblade-phosphor](crates/oxblade-phosphor/NOTICE) [oxblade-tabler](crates/oxblade-tabler/NOTICE),
-[oxblade-bootstrap-icons](crates/oxblade-bootstrap-icons/NOTICE) and [oxblade-feather](crates/oxblade-feather/NOTICE).
+[oxblade-bootstrap-icons](crates/oxblade-bootstrap-icons/NOTICE) [oxblade-feather](crates/oxblade-feather/NOTICE) and [oxblade-fa](crates/oxblade-fa/NOTICE).
 Include them when you redistribute the artwork. The generated Rust code is MIT.
 
 ## Status and licence

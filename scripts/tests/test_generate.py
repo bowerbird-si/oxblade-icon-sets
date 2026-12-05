@@ -39,6 +39,17 @@ class SvgTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "fill-opacity"):
             generate.validate_svg("matrix", svg % (b"matrix(1 0 0 -1 6 15)", b"2"))
 
+    def test_accepts_exact_first_child_attribution_only(self):
+        opening = b'<svg xmlns="http://www.w3.org/2000/svg">'
+        shape = b'<path d="M1 2"/>'
+        credit = b'<!--! Reviewed attribution -->'
+        approved = [credit.decode()]
+        generate.validate_svg("credited", opening + credit + shape + b"</svg>", approved)
+        for body in (shape, b'<!-- Different attribution -->' + shape, shape + credit,
+                     b'<g>' + credit + shape + b'</g>', credit + credit + shape):
+            with self.subTest(body=body), self.assertRaises(ValueError):
+                generate.validate_svg("credited", opening + body + b"</svg>", approved)
+
     def test_rejects_features_outside_data_contract(self):
         for inner in (b"<script/>", b"<foreignObject/>", b"<path style='color:red'/>",
                       b"<image href='external.svg'/>", b"<path fill='url(#gradient)'/>",

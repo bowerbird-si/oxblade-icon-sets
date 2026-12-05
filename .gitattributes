@@ -7,3 +7,8 @@ crates/*/LICENSE -text
 crates/*/LICENSES/** -text
 crates/*/NOTICE -text
 crates/*/svg/** -text
+
+license-sources/*.txt -text
+# The canonical legal text ends with a blank line. Preserve it in both copies.
+license-sources/CC-BY-4.0.txt whitespace=-blank-at-eof
+crates/oxblade-fa/LICENSES/CC-BY-4.0.txt whitespace=-blank-at-eof

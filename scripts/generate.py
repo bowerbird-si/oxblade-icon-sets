@@ -44,8 +44,17 @@ def download(url, cached=None):
     return data
 
 
-def validate_svg(key, data):
+def validate_svg(key, data, attribution_comments=()):
     text = data.decode("utf-8")
+    if attribution_comments:
+        # Check the comment in its original location, then remove it only from
+        # the validation copy. The imported asset always keeps the original bytes.
+        start = text.find("<!--")
+        end = text.find("-->", start + 4) + 3 if start >= 0 else 0
+        if (start < 0 or end <= start or text[start:end] not in attribution_comments
+                or not re.fullmatch(r"\s*<svg[^<>]*>\s*", text[:start])):
+            raise ValueError(f"{key}: missing or unrecognised attribution comment")
+        text = text[:start] + text[end:]
     if "<!" in text or "<?" in text:
         raise ValueError(f"{key}: declarations, comments and processing instructions are not allowed")
     root = ET.fromstring(text)
@@ -81,8 +90,9 @@ def load(name, spec, cache):
                  cache / f"{spec['package'].split('/')[-1]}-{spec['tag']}.tar.gz" if cache else None),
         spec["archive_sha256"], spec["package"],
     )
+    artwork_license = spec.get("artwork_license", "LICENSE")
     artwork = checked(
-        download(f"https://raw.githubusercontent.com/{spec['artwork_repo']}/{spec['artwork_commit']}/LICENSE",
+        download(f"https://raw.githubusercontent.com/{spec['artwork_repo']}/{spec['artwork_commit']}/{artwork_license}",
                  cache / f"{name}-LICENSE" if cache else None),
         spec["artwork_sha256"], spec["artwork_repo"],
     )
@@ -90,7 +100,9 @@ def load(name, spec, cache):
     ids = spec["licenses"]
     if not ids or len(ids) != len(set(ids)) or not set(ids) <= allowed:
         raise ValueError(f"{name}: unsupported or duplicate licence")
-    if set(ids) & {"CC-BY-4.0", "OFL-1.1"}:
+    attribution = spec.get("attribution_comments", [])
+    if ((set(ids) & {"CC-BY-4.0", "OFL-1.1"} or attribution)
+            and not (name == "fa" and ids == ["CC-BY-4.0"] and attribution)):
         raise ValueError(f"{name}: add reviewed set-specific attribution handling before generating")
     files = {}
     seen = set()
@@ -125,7 +137,7 @@ def load(name, spec, cache):
             key = path.removeprefix(prefix).removesuffix(".svg")
             if not KEY.fullmatch(key):
                 raise ValueError(f"{path}: invalid icon name")
-            validate_svg(key, data)
+            validate_svg(key, data, attribution)
             icons.setdefault(key, data)
     if len(icons) != spec["count"]:
         raise ValueError(f"{name}: expected {spec['count']} icons, got {len(icons)}")
@@ -142,6 +154,101 @@ def output_path(base, relative):
         if path.is_symlink():
             raise ValueError(f"{path}: symlinked output path")
     return path
+
+
+def grouped_rust(spec, icons, provenance, expression):
+    crate = spec["crate"].replace("-", "_")
+    root = [
+        f"//! {spec['description']}.",
+        "//!",
+        f"//! SVG data from {provenance}. Register styles independently.",
+        "#![no_std]",
+        "#![forbid(unsafe_code)]",
+        "",
+        "/// Version of the generated icon data format.",
+        "///",
+        "/// ```",
+        f"/// assert_eq!({crate}::FORMAT, 1);",
+        "/// ```",
+        "pub const FORMAT: u32 = 1;",
+        "/// Pinned PHP package and artwork versions.",
+        "///",
+        "/// ```",
+        f"/// assert!({crate}::SOURCE.contains({json.dumps(spec['package'])}));",
+        "/// ```",
+        f"pub const SOURCE: &str = {json.dumps(provenance)};",
+        "/// SPDX terms applying to this crate.",
+        "///",
+        "/// ```",
+        f"/// assert_eq!({crate}::LICENSE, {json.dumps(expression)});",
+        "/// ```",
+        f"pub const LICENSE: &str = {json.dumps(expression)};",
+        "/// Combined upstream notices, shared by every style.",
+        "///",
+        "/// ```",
+        f'/// assert!({crate}::NOTICE.contains("Original artwork notice:"));',
+        "/// ```",
+        'pub const NOTICE: &str = include_str!("../NOTICE");',
+    ]
+    modules = {}
+    used = set()
+    prefixes = set()
+    names = set()
+    for group in spec["parts"]:
+        name, prefix, module = (group[k] for k in ("name", "prefix", "module"))
+        if (not re.fullmatch(r"[a-z][a-z0-9_]*", module)
+                or not re.fullmatch(r"[a-z][a-z0-9-]*", name)
+                or not re.fullmatch(r"[a-z][a-z0-9]*", prefix)
+                or f"src/{module}.rs" in modules or prefix in prefixes or name in names):
+            raise ValueError(f"{name}: invalid or duplicate style")
+        prefixes.add(prefix)
+        names.add(name)
+        paths = sorted(key for key in icons if key.startswith(module + "/"))
+        keys = [path.removeprefix(module + "/") for path in paths]
+        example = group["rustdoc_example"]
+        if len(keys) != group["count"] or example not in keys or any("/" in key for key in keys):
+            raise ValueError(f"{module}: unexpected keys, count or missing Rustdoc example")
+        used.update(paths)
+        api = f"{crate}::{module}"
+        root.extend([
+            "",
+            f"/// The {module} icons, with the `{prefix}-` prefix.",
+            "///",
+            "/// ```",
+            f"/// assert_eq!({api}::PREFIX, {json.dumps(prefix)});",
+            "/// ```",
+            f"pub mod {module};",
+        ])
+        code = [
+            "pub use super::{FORMAT, LICENSE, NOTICE, SOURCE};",
+            "",
+            "/// Registry set name, matching the PHP package.",
+            "///",
+            "/// ```",
+            f"/// assert_eq!({api}::NAME, {json.dumps(name)});",
+            "/// ```",
+            f"pub const NAME: &str = {json.dumps(name)};",
+            "/// Prefix for Blade Icons lookup and components.",
+            "///",
+            "/// ```",
+            f"/// assert_eq!({api}::PREFIX, {json.dumps(prefix)});",
+            "/// ```",
+            f"pub const PREFIX: &str = {json.dumps(prefix)};",
+            "/// Sorted relative icon lookup keys and the original SVG text.",
+            "///",
+            "/// ```",
+            f"/// let icon = {api}::ICONS.iter().find(|(key, _)| *key == {json.dumps(example)});",
+            '/// assert!(icon.is_some_and(|(_, svg)| svg.starts_with("<svg")));',
+            "/// ```",
+            "#[rustfmt::skip]",
+            "pub static ICONS: &[(&str, &str)] = &["]
+        code.extend(f'    ("{key}", include_str!("../svg/{path}.svg")),' for key, path in zip(keys, paths))
+        code.append("];")
+        modules[f"src/{module}.rs"] = ("\n".join(code) + "\n").encode()
+    if used != set(icons):
+        raise ValueError("unregistered icon style directory")
+    modules["src/lib.rs"] = ("\n".join(root) + "\n").encode()
+    return modules
 
 
 def generate(name, spec, cache):
@@ -165,10 +272,20 @@ def generate(name, spec, cache):
     build_notice = f"Artwork distribution: {build}\n" if build else ""
     extra_notice = f"{artwork_notes}\n" if artwork_notes else ""
     readme_notes = f"{artwork_notes}\n\n" if artwork_notes else ""
+    description = spec.get("description", f"SVG icons from {spec['artwork']} for oxblade.")
+    grouped = "parts" in spec
+    how_to = (", ".join(f"`icon_set!({crate.replace('-', '_')}::{part['module']})` (`{part['prefix']}-`)"
+                        for part in spec["parts"]) if grouped else
+              f"`icon_set!({crate.replace('-', '_')})` and use the `{spec['prefix']}-` prefix in oxblade-icons")
+    lead = f"{description}.\n\n" if grouped else ""
+    if name == "fa":
+        rights = ("The SVG artwork is CC BY 4.0, by Fonticons, Inc. Keep the attribution comments. "
+                  "If your build removes them, provide the credit and licence link in your own notices. "
+                  "Brand icons are trademarks of their respective owners.")
     cargo = f'''[package]
 name = "{crate}"
 version = "{version}"
-description = "SVG icons from {spec['artwork']} for oxblade."
+description = {json.dumps(description)}
 documentation = "https://docs.rs/{crate}"
 readme = "README.md"
 keywords = ["svg", "icons", "{name}", "oxblade"]
@@ -196,16 +313,21 @@ workspace = true
                    f"Artwork: https://github.com/{spec['artwork_repo']}/tree/{spec['artwork_commit']}\n"
                    f"{build_notice}{extra_notice}{feather}Asset terms: {', '.join(ids)}\n\n"
                    "Original artwork notice:\n").encode() + artwork + b"\n\nPHP wrapper notice:\n" + wrapper,
-        "README.md": (f"# {crate}\n\n{len(icons):,} SVGs from {provenance}, copied byte for byte from the "
+        "README.md": (f"# {crate}\n\n{lead}{len(icons):,} SVGs from {provenance}, copied byte for byte from the "
                       f"[pinned PHP release](https://github.com/{spec['repo']}/tree/{spec['commit']}). "
-                      f"Register the set with `icon_set!({crate.replace('-', '_')})` and use the "
-                      f"`{spec['prefix']}-` prefix in oxblade-icons.\n\n"
+                      f"Register {'only the styles you need with' if grouped else 'the set with'} {how_to}.\n\n"
                       f"{readme_notes}{rights} The generated Rust code is MIT. "
                       "See [NOTICE](NOTICE) and [LICENSES](LICENSES/) for the upstream terms and credits. "
                       "Include the relevant notices when redistributing the embedded assets.\n").encode(),
     }
     for id_ in ids:
-        if id_ == "MIT" and "ISC" in ids:
+        if id_ == "CC-BY-4.0":
+            files["LICENSES/artwork-LICENSE.txt"] = artwork
+            files["LICENSES/CC-BY-4.0.txt"] = checked(
+                (ROOT / "license-sources/CC-BY-4.0.txt").read_bytes(),
+                spec["legalcode_sha256"], "CC BY 4.0 legal code",
+            )
+        elif id_ == "MIT" and "ISC" in ids:
             marker = b"The MIT License (MIT) (for the icons listed above)"
             if marker not in artwork:
                 raise ValueError(f"{name}: missing Feather MIT section")
@@ -213,6 +335,16 @@ workspace = true
         else:
             files[f"LICENSES/{id_}.txt"] = artwork
 
+    keys = sorted(icons)
+    hashes = []
+    for key in keys:
+        path = f"svg/{key}.svg"
+        files[path] = icons[key]
+        hashes.append(f"{sha(icons[key])}  {path}")
+    files["svg.sha256"] = ("\n".join(hashes) + "\n").encode()
+    if grouped:
+        files.update(grouped_rust(spec, icons, provenance, expression))
+        return dest, files
     code = [f"//! {spec['artwork']} SVGs. Generated by scripts/generate.py from {provenance}.",
             "#![no_std]", "#![forbid(unsafe_code)]", "",
             "/// Version of the generated icon data format.", "pub const FORMAT: u32 = 1;",
@@ -244,15 +376,9 @@ workspace = true
                 snippet = next(examples)
                 documented.extend(["///", "/// ```", *[f"/// {s}" for s in snippet.splitlines()], "/// ```"])
         code = documented
-    hashes = []
-    for key, data in sorted(icons.items()):
-        path = f"svg/{key}.svg"
-        files[path] = data
-        code.append(f'    ("{key}", include_str!("../{path}")),')
-        hashes.append(f"{sha(data)}  {path}")
+    code.extend(f'    ("{key}", include_str!("../svg/{key}.svg")),' for key in keys)
     code.append("];")
     files["src/lib.rs"] = ("\n".join(code) + "\n").encode()
-    files["svg.sha256"] = ("\n".join(hashes) + "\n").encode()
     return dest, files
 
 
