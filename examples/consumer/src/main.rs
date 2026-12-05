@@ -60,5 +60,9 @@ fn main() -> oxblade_icons::Result<()> {
     }
     assert!(icons.has("lucide-map-pin"));
     assert!(!icons.has("lucidelab-map-pin"));
+    assert_ne!(
+        icons.icon("lucide-avocado")?.to_html(),
+        icons.icon("lucidelab-avocado")?.to_html(),
+    );
     Ok(())
 }

@@ -1,15 +1,17 @@
 # Oxblade icon sets
 
 This repository publishes independently versioned Rust data crates. A consumer picks a set by
-adding its crate as a dependency. Each crate has no dependencies, no build script and no
-runtime file reads. The core renderer is a separate package.
+adding its crate as a dependency. A crate can expose separate sets for different prefixes, as
+`oxblade-fa` does. Each crate has no dependencies, no build script and no runtime file reads.
+The core renderer is a separate package.
 
 ## Sources
 
 `sets.toml` records a PHP package release, its full Git commit and archive SHA-256, ordered asset
 roots, expected count, artwork source, asset licences, and the original artwork and wrapper
-licence hashes. Heroicons comes from the PHP wrapper's single root. The Lucide package's main
-root is separate from Lucide Lab, which is not included.
+licence hashes. Heroicons comes from the PHP wrapper's single root. `oxblade-lucide` only
+includes the main icon directory. `oxblade-lucide-lab` ships the Lab directory separately under
+the PHP package's `lucidelab` prefix.
 
 The generator refuses unexpected hashes, counts or asset markup. It processes SVG from the
 reviewed input archives, reads no archive member through a link, never extracts an archive
