@@ -106,7 +106,8 @@ When passing a custom class, use the inline HTML rendering behavior described ab
 | Crate licence | MIT |
 
 Names match the PHP set's default prefix, for example `feathericon-home`. The PHP release doesn't
-ship Feather's `table` icon, so the crate omits it too. Source SVGs carry their own CSS classes.
+ship Feather's `table` icon, so the crate omits it too. Source SVGs carry their own CSS classes and
+handle custom classes [the same way as Tabler](#tabler-oxblade-tabler).
 For a custom prefix, register the table using
 [`IconSet::from_static`](https://docs.rs/oxblade-icons/0.1.0/oxblade_icons/struct.IconSet.html#method.from_static).
 
