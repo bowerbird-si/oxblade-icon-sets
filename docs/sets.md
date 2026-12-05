@@ -2,6 +2,8 @@
 
 This page lists each icon set crate with its source version, icon count, name style and licence terms.
 
+To preview vetted glyphs from both sets and copy exact Blade icon names, see the [Icon gallery](gallery.md).
+
 ## Heroicons: `oxblade-heroicons`
 
 | | |
