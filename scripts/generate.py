@@ -46,20 +46,26 @@ def download(url, cached=None):
 
 def validate_svg(key, data, attribution_comments=()):
     text = data.decode("utf-8")
+    without_credit = text
     if attribution_comments:
-        # Check the comment in its original location, then remove it only from
-        # the validation copy. The imported asset always keeps the original bytes.
+        # Permit one exact comment and no other declarations. Parse the original
+        # text with comments retained to validate that credit's position.
         start = text.find("<!--")
         end = text.find("-->", start + 4) + 3 if start >= 0 else 0
-        if (start < 0 or end <= start or text[start:end] not in attribution_comments
-                or not re.fullmatch(r"\s*<svg[^<>]*>\s*", text[:start])):
+        if start < 0 or end <= start or text[start:end] not in attribution_comments:
             raise ValueError(f"{key}: missing or unrecognised attribution comment")
-        text = text[:start] + text[end:]
-    if "<!" in text or "<?" in text:
+        without_credit = text[:start] + text[end:]
+    if "<!" in without_credit or "<?" in without_credit:
         raise ValueError(f"{key}: declarations, comments and processing instructions are not allowed")
-    root = ET.fromstring(text)
+    parser = ET.XMLParser(target=ET.TreeBuilder(insert_comments=True)) if attribution_comments else None
+    root = ET.fromstring(text, parser=parser)
     if root.tag != TAG_NS + "svg":
         raise ValueError(f"{key}: missing an SVG root")
+    if attribution_comments:
+        if (not len(root) or root[0].tag is not ET.Comment
+                or (root.text or "").strip() or (root[0].tail or "").strip()):
+            raise ValueError(f"{key}: attribution comment must be the SVG root's first child")
+        root.remove(root[0])  # Validate the remaining artwork. Never rewrite the source bytes.
     for node in root.iter():
         if not node.tag.startswith(TAG_NS) or node.tag.removeprefix(TAG_NS) not in TAGS:
             raise ValueError(f"{key}: unexpected element {node.tag!r}")

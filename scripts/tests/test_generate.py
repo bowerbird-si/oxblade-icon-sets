@@ -49,6 +49,9 @@ class SvgTests(unittest.TestCase):
                      b'<g>' + credit + shape + b'</g>', credit + credit + shape):
             with self.subTest(body=body), self.assertRaises(ValueError):
                 generate.validate_svg("credited", opening + body + b"</svg>", approved)
+        for data in (opening[:-1] + b"/>" + credit, credit + opening + shape + b"</svg>"):
+            with self.subTest(data=data), self.assertRaisesRegex(ValueError, "first child"):
+                generate.validate_svg("credited", data, approved)
 
     def test_rejects_features_outside_data_contract(self):
         for inner in (b"<script/>", b"<foreignObject/>", b"<path style='color:red'/>",
