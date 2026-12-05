@@ -6,6 +6,7 @@ fn main() -> oxblade_icons::Result<()> {
         .set(icon_set!(oxblade_lucide))
         .set(icon_set!(oxblade_phosphor))
         .set(icon_set!(oxblade_tabler).fallback("section"))
+        .set(icon_set!(oxblade_bootstrap_icons))
         .build()?;
     let svg = icons.svg("lucide-map-pin", "w-4", Attributes::new().decorative())?;
     println!("{svg}");
@@ -25,5 +26,10 @@ fn main() -> oxblade_icons::Result<()> {
         icons.icon("tabler-no-such-icon-for-test")?.to_html(),
         icons.icon("tabler-section")?.to_html(),
     );
+    for (key, source) in oxblade_bootstrap_icons::ICONS {
+        assert_eq!(icons.icon(&format!("bi-{key}"))?.to_html(), source.trim());
+    }
+    assert!(icons.icon("bi-align-top")?.to_html().contains(r#"transform="matrix(1 0 0 -1 6 15)""#));
+    assert!(icons.icon("bi-opencollective")?.to_html().contains(r#"fill-opacity=".4""#));
     Ok(())
 }

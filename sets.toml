@@ -74,3 +74,22 @@ artwork_build = "@tabler/icons@3.54.0 (npm)"
 artwork_notes = "Includes 22 legacy SVG files retained by blade-tabler-icons from earlier Tabler releases."
 licenses = ["MIT"]
 rustdoc_example = "home"
+
+[bootstrap-icons]
+crate = "oxblade-bootstrap-icons"
+prefix = "bi"
+package = "davidhsianturi/blade-bootstrap-icons"
+tag = "v2.2.0"
+repo = "davidhsianturi/blade-bootstrap-icons"
+commit = "6b6729e90e36c38e2c2f6bc557bba99c93a03db7"
+archive_sha256 = "c51678d39c887c742d276b532f3105c816a39b9116612ada8094bfacefb9b936"
+roots = ["resources/svg"]
+count = 2078
+wrapper_license = "LICENSE.md"
+wrapper_sha256 = "55d5be67bcc02ae02f93ce0052c95cb9a28e6e7b2f13e8aead977c4e161bbd92"
+artwork = "Bootstrap Icons 1.13.1"
+artwork_repo = "twbs/icons"
+artwork_commit = "ce0e49dd063243118a115f17ad1fe1fe7576d552"
+artwork_sha256 = "0fb3e11bd57e896c5a512afd64864d28a37de45d19835016c87ca1ad19ead969"
+licenses = ["MIT"]
+rustdoc_example = "alarm"

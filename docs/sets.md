@@ -79,6 +79,21 @@ Per-set Blade tags still require an exact icon name. The SVGs already carry Tabl
 As in PHP, passing a custom class puts a second `class` attribute before the source one. Inline
 HTML uses the first, but the result is not valid standalone XML.
 
+## Bootstrap Icons: `oxblade-bootstrap-icons`
+
+| | |
+| --- | --- |
+| Icons | 2,078 |
+| Source | [davidhsianturi/blade-bootstrap-icons](https://github.com/davidhsianturi/blade-bootstrap-icons) v2.2.0 |
+| Artwork | [Bootstrap Icons](https://github.com/twbs/icons) 1.13.1 |
+| Prefix | `bi` |
+| Artwork licence | MIT |
+| Crate licence | MIT |
+
+Names match blade-bootstrap-icons, including `bi-alarm` and `bi-alarm-fill`. The two variants
+are separate 16 px SVGs. Bootstrap Icons, like Tabler, embed CSS classes in the SVG source.
+When passing a custom class, use the inline HTML rendering behavior described above.
+
 ## Licences and notices
 
 Each crate packages:

@@ -30,6 +30,15 @@ class SvgTests(unittest.TestCase):
             with self.subTest(value=value), self.assertRaisesRegex(ValueError, "class"):
                 generate.validate_svg("tabler", svg % value)
 
+    def test_accepts_bootstrap_matrix_and_fill_opacity(self):
+        svg = b'<svg xmlns="http://www.w3.org/2000/svg"><path transform="%s" fill-opacity="%s"/></svg>'
+        generate.validate_svg("matrix", svg % (b"matrix(1 0 0 -1 6 15)", b".4"))
+        for value in (b"matrix(1 0 0 1 0)", b"translate(1 2)", b"matrix(1 0 0 1 0 0) scale(2)"):
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, "transform"):
+                generate.validate_svg("matrix", svg % (value, b".4"))
+        with self.assertRaisesRegex(ValueError, "fill-opacity"):
+            generate.validate_svg("matrix", svg % (b"matrix(1 0 0 -1 6 15)", b"2"))
+
     def test_rejects_features_outside_data_contract(self):
         for inner in (b"<script/>", b"<foreignObject/>", b"<path style='color:red'/>",
                       b"<image href='external.svg'/>", b"<path fill='url(#gradient)'/>",

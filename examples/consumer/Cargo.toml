@@ -12,3 +12,4 @@ oxblade-heroicons = { path = "../../crates/oxblade-heroicons" }
 oxblade-lucide = { path = "../../crates/oxblade-lucide" }
 oxblade-phosphor = { path = "../../crates/oxblade-phosphor" }
 oxblade-tabler = { path = "../../crates/oxblade-tabler" }
+oxblade-bootstrap-icons = { path = "../../crates/oxblade-bootstrap-icons" }

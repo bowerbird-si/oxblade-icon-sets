@@ -15,9 +15,9 @@ ROOT = Path(__file__).resolve().parents[1]
 TAG_NS = "{http://www.w3.org/2000/svg}"
 TAGS = {"svg", "circle", "ellipse", "g", "line", "path", "polygon", "polyline", "rect"}
 ATTRIBUTES = {
-    "aria-hidden", "class", "clip-rule", "cx", "cy", "d", "data-slot", "fill", "fill-rule",
+    "aria-hidden", "class", "clip-rule", "cx", "cy", "d", "data-slot", "fill", "fill-opacity", "fill-rule",
     "height", "opacity", "points", "r", "rx", "ry", "stroke", "stroke-linecap", "stroke-linejoin",
-    "stroke-width", "viewBox", "width", "x", "x1", "x2", "y", "y1", "y2",
+    "stroke-width", "transform", "viewBox", "width", "x", "x1", "x2", "y", "y1", "y2",
 }
 KEY = re.compile(r"[a-z0-9][a-z0-9_-]*(/[a-z0-9][a-z0-9_-]*)*")
 LIMIT = 25_000_000
@@ -63,9 +63,13 @@ def validate_svg(key, data):
             if name == "class":
                 # Preserve simple upstream CSS class names, not CSS declarations.
                 pattern = r"[a-zA-Z0-9_-]+(?: [a-zA-Z0-9_-]+)*"
-            elif name == "opacity":
-                # Phosphor duotone paths use a unitless alpha in [0, 1].
+            elif name in {"opacity", "fill-opacity"}:
+                # Shipped alpha values are unitless and in [0, 1].
                 pattern = r"(?:0(?:\.[0-9]+)?|1(?:\.0+)?|\.[0-9]+)"
+            elif name == "transform":
+                # Bootstrap's transformed path uses one matrix of six decimal numbers.
+                number = r"[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)"
+                pattern = rf"matrix\({number}(?: {number}){{5}}\)"
             if name not in ATTRIBUTES or not re.fullmatch(pattern, value):
                 raise ValueError(f"{key}: unexpected attribute or value for {name!r}")
 
