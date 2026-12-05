@@ -38,7 +38,7 @@ Before it writes any file, the generator:
   to disk;
 - accepts icon names made of lowercase letters, digits, `-` and `_`;
 - accepts only SVG files whose elements are `svg`, `circle`, `ellipse`, `g`, `line`, `path`, `polygon`,
-  `polyline` and `rect`, with a fixed list of presentation attributes, no text content, no comments and
+  `polyline` and `rect`, with a fixed list of presentation attributes (including unitless opacity from 0 to 1), no text content, no comments and
   no declarations;
 - refuses a set whose icon count differs from `sets.toml`.
 

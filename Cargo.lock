@@ -9,3 +9,7 @@ version = "0.1.0"
 [[package]]
 name = "oxblade-lucide"
 version = "0.1.0"
+
+[[package]]
+name = "oxblade-phosphor"
+version = "0.1.0"

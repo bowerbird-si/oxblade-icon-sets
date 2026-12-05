@@ -9,14 +9,15 @@ Generated SVG icon sets for oxblade.
 Each set is its own data crate: the original SVG files from a pinned release of the PHP icon package,
 copied byte for byte, plus their licence notices. Register a set with
 [oxblade-icons](https://github.com/bowerbird-si/oxblade-icons) and render it from Rust or oxblade
-templates with the same names as in PHP, such as `heroicon-o-home` and `lucide-map-pin`.
+templates with the same names as in PHP, such as `heroicon-o-home`, `lucide-map-pin` and `phosphor-house-bold`.
 
 | Crate | Icons | Source | Prefix | Artwork licence |
 | --- | --- | --- | --- | --- |
 | `oxblade-heroicons` | 1,288 | [blade-ui-kit/blade-heroicons](https://github.com/driesvints/blade-heroicons) 2.7.0, Heroicons 2.2.0 | `heroicon` | MIT |
 | `oxblade-lucide` | 2,283 | [mallardduck/blade-lucide-icons](https://github.com/mallardduck/blade-lucide-icons) 2.0.38, Lucide 1.66.0 | `lucide` | ISC, with MIT for icons derived from Feather |
+| `oxblade-phosphor` | 9,072 | [codeat3/blade-phosphor-icons](https://github.com/codeat3/blade-phosphor-icons) 2.4.0, Phosphor 2.1.1 | `phosphor` | MIT |
 
-The crates are versioned independently, so updating one set doesn't touch the other. They have no
+The crates are versioned independently, so updating one set doesn't touch the others. They have no
 dependencies, no build script and no runtime file reads.
 
 **Status:** alpha.
@@ -42,7 +43,7 @@ fn main() -> oxblade_icons::Result<()> {
 
 It prints Lucide's `map-pin` SVG with `aria-hidden="true" class="w-4"` added to the `<svg>` tag.
 `icon_set!` takes one set crate per call; add `.set(icon_set!(oxblade_heroicons))` for a second set.
-CI builds and runs a [standalone consumer](examples/consumer) with both crates and a pinned renderer.
+CI builds and runs a [standalone consumer](examples/consumer) with the set crates and a pinned renderer.
 
 ## Installation and configuration
 
@@ -58,6 +59,7 @@ are generated.
 | --- | --- | --- |
 | `oxblade-heroicons` | none | 1.99 |
 | `oxblade-lucide` | none | 1.99 |
+| `oxblade-phosphor` | none | 1.99 |
 <!-- /kit:compatibility -->
 
 The set crates are `no_std` and export data format 1, which oxblade-icons' `icon_set!` checks at
@@ -76,6 +78,8 @@ sure, open an issue first.
 
 ## Credits
 
+- [Phosphor](https://github.com/phosphor-icons/core) by Phosphor Icons, MIT, through
+  [codeat3/blade-phosphor-icons](https://github.com/codeat3/blade-phosphor-icons) (MIT).
 - [Heroicons](https://github.com/tailwindlabs/heroicons) by Tailwind Labs, MIT, through
   [blade-ui-kit/blade-heroicons](https://github.com/driesvints/blade-heroicons) (MIT).
 - [Lucide](https://github.com/lucide-icons/lucide), ISC, through
@@ -83,7 +87,8 @@ sure, open an issue first.
   icons derive from [Feather](https://github.com/feathericons/feather), MIT; the list is in the notice.
 
 Each crate packages the full notices in its `NOTICE` file and the licence texts in `LICENSES/`:
-[oxblade-heroicons](crates/oxblade-heroicons/NOTICE) and [oxblade-lucide](crates/oxblade-lucide/NOTICE).
+[oxblade-heroicons](crates/oxblade-heroicons/NOTICE), [oxblade-lucide](crates/oxblade-lucide/NOTICE)
+and [oxblade-phosphor](crates/oxblade-phosphor/NOTICE).
 Include them when you redistribute the artwork. The generated Rust code is MIT.
 
 ## Status and licence

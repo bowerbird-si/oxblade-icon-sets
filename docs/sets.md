@@ -36,6 +36,22 @@ icons; the other three have 324 each.
 Names match blade-lucide-icons, for example `lucide-map-pin` and `lucide-circle-help`. The set includes
 the names blade-lucide-icons keeps for older Lucide icons. Lucide Lab icons are not included.
 
+## Phosphor: `oxblade-phosphor`
+
+| | |
+| --- | --- |
+| Icons | 9,072 |
+| Source | [codeat3/blade-phosphor-icons](https://github.com/codeat3/blade-phosphor-icons) 2.4.0 |
+| Artwork | [Phosphor](https://github.com/phosphor-icons/core) 2.1.1 |
+| Prefix | `phosphor` |
+| Artwork licence | MIT |
+| Crate licence | MIT |
+
+Icons come in six weights. Regular has no suffix, as in `phosphor-house`. The other styles use
+`phosphor-house-thin`, `phosphor-house-light`, `phosphor-house-bold`, `phosphor-house-fill` and
+`phosphor-house-duotone`. Each weight has 1,512 icons. Duotone artwork preserves the opacity values
+in the source SVG.
+
 ## Licences and notices
 
 Each crate packages:

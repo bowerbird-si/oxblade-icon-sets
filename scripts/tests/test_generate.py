@@ -14,6 +14,15 @@ class SvgTests(unittest.TestCase):
         data = b'<svg xmlns="http://www.w3.org/2000/svg"><path d="M1 2"/></svg>\r\n'
         generate.validate_svg("dot", data)
 
+    def test_accepts_only_numeric_opacity_in_range(self):
+        svg = b'<svg xmlns="http://www.w3.org/2000/svg"><path d="M1 2" opacity="%s"/></svg>'
+        for value in (b"0", b".2", b"0.2", b"1", b"1.0"):
+            with self.subTest(value=value):
+                generate.validate_svg("duotone", svg % value)
+        for value in (b"-0.1", b"1.1", b"50%", b"inherit"):
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, "opacity"):
+                generate.validate_svg("duotone", svg % value)
+
     def test_rejects_features_outside_data_contract(self):
         for inner in (b"<script/>", b"<foreignObject/>", b"<path style='color:red'/>",
                       b"<image href='external.svg'/>", b"<path fill='url(#gradient)'/>",

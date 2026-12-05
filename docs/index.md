@@ -1,6 +1,6 @@
 # oxblade-icon-sets
 
-Generated SVG icon sets for oxblade: Heroicons and Lucide as separate Rust data crates, for use with oxblade-icons.
+Generated SVG icon sets for oxblade: Heroicons, Lucide and Phosphor as separate Rust data crates, for use with oxblade-icons.
 
 Each crate holds the SVG files of one pinned PHP icon package release, copied byte for byte, with the
 upstream licence notices. [oxblade-icons](https://github.com/bowerbird-si/oxblade-icons) renders them;

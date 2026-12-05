@@ -34,3 +34,21 @@ artwork_repo = "lucide-icons/lucide"
 artwork_commit = "a630cec77eac6568b989e87e4947a8bfe45caacd"
 artwork_sha256 = "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57"
 licenses = ["ISC", "MIT"]
+
+[phosphor]
+crate = "oxblade-phosphor"
+prefix = "phosphor"
+package = "codeat3/blade-phosphor-icons"
+tag = "2.4.0"
+repo = "codeat3/blade-phosphor-icons"
+commit = "39a40c44908729d20f03f9903f4abcc165b1b02b"
+archive_sha256 = "7fcf635b85ba1a6ecdb883dd66b55ef219a6ab8e950564c35a103222e2499beb"
+roots = ["resources/svg"]
+count = 9072
+wrapper_license = "LICENSE.md"
+wrapper_sha256 = "f5234535627af19c4ab7bc325c19628a031c6655b90153a2569e59c7222e08d6"
+artwork = "Phosphor Icons 2.1.1"
+artwork_repo = "phosphor-icons/core"
+artwork_commit = "7790ae563ef83ac36094b15b5e109d89fef09337"
+artwork_sha256 = "b5b1f1da112d18ea2147decfd48ddc1bf2b5aeb6c265381579340e95b15a2bb2"
+licenses = ["MIT"]

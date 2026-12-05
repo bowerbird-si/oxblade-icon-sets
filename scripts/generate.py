@@ -16,7 +16,7 @@ TAG_NS = "{http://www.w3.org/2000/svg}"
 TAGS = {"svg", "circle", "ellipse", "g", "line", "path", "polygon", "polyline", "rect"}
 ATTRIBUTES = {
     "aria-hidden", "clip-rule", "cx", "cy", "d", "data-slot", "fill", "fill-rule",
-    "height", "points", "r", "rx", "ry", "stroke", "stroke-linecap", "stroke-linejoin",
+    "height", "opacity", "points", "r", "rx", "ry", "stroke", "stroke-linecap", "stroke-linejoin",
     "stroke-width", "viewBox", "width", "x", "x1", "x2", "y", "y1", "y2",
 }
 KEY = re.compile(r"[a-z0-9][a-z0-9_-]*(/[a-z0-9][a-z0-9_-]*)*")
@@ -60,6 +60,9 @@ def validate_svg(key, data):
             strict = name in {"fill", "stroke", "clip-rule", "fill-rule", "stroke-linejoin", "stroke-linecap",
                               "aria-hidden", "data-slot"}
             pattern = r"[-#a-zA-Z0-9]+" if strict else r"[0-9a-zA-Z+. ,%\-\s]+"
+            if name == "opacity":
+                # Phosphor duotone paths use a unitless alpha in [0, 1].
+                pattern = r"(?:0(?:\.[0-9]+)?|1(?:\.0+)?|\.[0-9]+)"
             if name not in ATTRIBUTES or not re.fullmatch(pattern, value):
                 raise ValueError(f"{key}: unexpected attribute or value for {name!r}")
 
