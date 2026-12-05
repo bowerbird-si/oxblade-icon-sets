@@ -28,6 +28,7 @@ dependencies = [
  "oxblade-heroicons",
  "oxblade-icons",
  "oxblade-lucide",
+ "oxblade-lucide-lab",
  "oxblade-phosphor",
  "oxblade-tabler",
 ]
@@ -39,6 +40,10 @@ source = "git+https://github.com/bowerbird-si/oxblade-icons?rev=0825ff3f8665a740
 
 [[package]]
 name = "oxblade-lucide"
+version = "0.1.0"
+
+[[package]]
+name = "oxblade-lucide-lab"
 version = "0.1.0"
 
 [[package]]

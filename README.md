@@ -15,6 +15,7 @@ templates with the same names as in PHP, such as `heroicon-o-home`, `lucide-map-
 | --- | --- | --- | --- | --- |
 | `oxblade-heroicons` | 1,288 | [blade-ui-kit/blade-heroicons](https://github.com/driesvints/blade-heroicons) 2.7.0, Heroicons 2.2.0 | `heroicon` | MIT |
 | `oxblade-lucide` | 2,283 | [mallardduck/blade-lucide-icons](https://github.com/mallardduck/blade-lucide-icons) 2.0.38, Lucide 1.66.0 | `lucide` | ISC, with MIT for icons derived from Feather |
+| `oxblade-lucide-lab` | 393 | [mallardduck/blade-lucide-icons](https://github.com/mallardduck/blade-lucide-icons) 2.0.58, Lab directory | `lucidelab` | ISC |
 | `oxblade-phosphor` | 9,072 | [codeat3/blade-phosphor-icons](https://github.com/codeat3/blade-phosphor-icons) 2.4.0, Phosphor 2.1.1 | `phosphor` | MIT |
 | `oxblade-tabler` | 7,659 | [secondnetwork/blade-tabler-icons](https://github.com/secondnetwork/blade-tabler-icons) v3.54.0, Tabler Icons 3.54.0 and legacy files | `tabler` | MIT |
 | `oxblade-bootstrap-icons` | 2,078 | [davidhsianturi/blade-bootstrap-icons](https://github.com/davidhsianturi/blade-bootstrap-icons) v2.2.0, Bootstrap Icons 1.13.1 | `bi` | MIT |
@@ -67,6 +68,7 @@ are generated.
 | `oxblade-feather` | none | 1.99 |
 | `oxblade-heroicons` | none | 1.99 |
 | `oxblade-lucide` | none | 1.99 |
+| `oxblade-lucide-lab` | none | 1.99 |
 | `oxblade-phosphor` | none | 1.99 |
 | `oxblade-tabler` | none | 1.99 |
 <!-- /kit:compatibility -->
@@ -106,7 +108,7 @@ sure, open an issue first.
 Each crate packages the full notices in its `NOTICE` file and the licence texts in `LICENSES/`:
 [oxblade-heroicons](crates/oxblade-heroicons/NOTICE), [oxblade-lucide](crates/oxblade-lucide/NOTICE)
 [oxblade-phosphor](crates/oxblade-phosphor/NOTICE) [oxblade-tabler](crates/oxblade-tabler/NOTICE),
-[oxblade-bootstrap-icons](crates/oxblade-bootstrap-icons/NOTICE) [oxblade-feather](crates/oxblade-feather/NOTICE) and [oxblade-fa](crates/oxblade-fa/NOTICE).
+[oxblade-bootstrap-icons](crates/oxblade-bootstrap-icons/NOTICE) [oxblade-feather](crates/oxblade-feather/NOTICE) [oxblade-fa](crates/oxblade-fa/NOTICE) and [oxblade-lucide-lab](crates/oxblade-lucide-lab/NOTICE).
 Include them when you redistribute the artwork. The generated Rust code is MIT.
 
 ## Status and licence

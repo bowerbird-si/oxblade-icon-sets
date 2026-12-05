@@ -163,3 +163,28 @@ name = "fontawesome-brands"
 prefix = "fab"
 count = 612
 rustdoc_example = "github"
+
+[lucide-lab]
+crate = "oxblade-lucide-lab"
+prefix = "lucidelab"
+package = "mallardduck/blade-lucide-icons"
+tag = "2.0.58"
+repo = "mallardduck/blade-lucide-icons"
+commit = "d95cb27bbad1a0c3c4be6ccd1f482a43cba3bbf4"
+archive_sha256 = "f7c5cff881e9e0cbd0e9d3e64b9c35742de4c62f174e722e73093e213375abed"
+roots = ["resources/svg/lab"]
+count = 393
+wrapper_license = "LICENSE.md"
+wrapper_sha256 = "0542258dba7d87702049db7f12d6759473ab5a06eaf764d8b4fcf37188650926"
+artwork = "Lucide Lab 0.2.0"
+artwork_repo = "lucide-icons/lucide"
+artwork_commit = "63ca41480af7e4a76d8d3484b9f61fcf96d90f9a"
+artwork_sha256 = "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57"
+artwork_notes = "Only the Lab directory in the PHP release is included. It keeps 34 earlier Lab icons, including 32 from the archived Lab repository. NOTICE includes its licence."
+licenses = ["ISC"]
+rustdoc_example = "airplane-small"
+
+[lucide-lab.retained_artwork]
+repo = "lucide-icons/lucide-lab"
+commit = "34b6526d0a67bbe67b8a54b9b101018b1377ef28"
+sha256 = "1e7290b35280a048667bbf0ebabac1c7fd52a75300e8b2946ac165715997f2bc"

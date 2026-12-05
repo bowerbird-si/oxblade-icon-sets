@@ -34,7 +34,7 @@ icons; the other three have 324 each.
 | Crate licence | `MIT AND ISC` |
 
 Names match blade-lucide-icons, for example `lucide-map-pin` and `lucide-circle-help`. The set includes
-the names blade-lucide-icons keeps for older Lucide icons. Lucide Lab icons are not included.
+the names blade-lucide-icons keeps for older Lucide icons. Lucide Lab icons are available separately in [the Lab crate](#lucide-lab-oxblade-lucide-lab).
 
 ## Phosphor: `oxblade-phosphor`
 
@@ -139,6 +139,24 @@ indicate any changes you made:
 
 Brand icons are trademarks of their respective owners. Font Awesome asks that they be used only to
 represent the company, product or service they refer to.
+
+## Lucide Lab: `oxblade-lucide-lab`
+
+| | |
+| --- | --- |
+| Icons | 393 |
+| Source | [mallardduck/blade-lucide-icons](https://github.com/mallardduck/blade-lucide-icons) 2.0.58 |
+| Artwork | [Lucide Lab](https://github.com/lucide-icons/lucide/tree/63ca41480af7e4a76d8d3484b9f61fcf96d90f9a/packages/lab) 0.2.0, plus names retained by the PHP set |
+| Prefix | `lucidelab` |
+| Artwork licence | ISC |
+| Crate licence | `MIT AND ISC` |
+
+Register with `icon_set!(oxblade_lucide_lab)`. Names use the PHP prefix without an extra hyphen,
+for example `lucidelab-airplane-small`. This crate copies only the PHP release's Lab directory.
+It also retains 34 earlier Lab icons. Some now share names with core icons but have different
+artwork, such as `lucidelab-avocado`. You can register it alongside `oxblade-lucide` without changing
+the existing `lucide-` names. The notice includes the archived Lucide Lab repository's ISC terms
+for the retained artwork.
 
 ## Licences and notices
 

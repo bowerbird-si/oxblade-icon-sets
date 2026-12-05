@@ -1,0 +1,21 @@
+[package]
+name = "oxblade-lucide-lab"
+version = "0.1.0"
+description = "SVG icons from Lucide Lab 0.2.0 for oxblade."
+documentation = "https://docs.rs/oxblade-lucide-lab"
+readme = "README.md"
+keywords = ["svg", "icons", "lucide-lab", "oxblade"]
+categories = ["no-std", "web-programming"]
+include = ["src/**", "svg/**", "LICENSE", "LICENSES/**", "NOTICE", "README.md", "CHANGELOG.md", "svg.sha256", "Cargo.toml"]
+license = "MIT AND ISC"
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+
+[package.metadata.kit-icon-data]
+licenses = ["ISC"]
+
+[lints]
+workspace = true

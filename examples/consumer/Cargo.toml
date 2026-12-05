@@ -15,3 +15,4 @@ oxblade-tabler = { path = "../../crates/oxblade-tabler" }
 oxblade-bootstrap-icons = { path = "../../crates/oxblade-bootstrap-icons" }
 oxblade-feather = { path = "../../crates/oxblade-feather" }
 oxblade-fa = { path = "../../crates/oxblade-fa" }
+oxblade-lucide-lab = { path = "../../crates/oxblade-lucide-lab" }

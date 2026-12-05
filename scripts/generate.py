@@ -271,13 +271,24 @@ def generate(name, spec, cache):
     ls = ", ".join(json.dumps(i) for i in ids)
     rights = (("The Lucide artwork carries ISC and the Feather-derived artwork carries MIT. "
                "Consult the complete NOTICE when redistributing, including icons used under alternate names.")
-              if name == "lucide" else "The artwork is MIT.")
+              if name == "lucide" else "The artwork is ISC." if ids == ["ISC"] else "The artwork is MIT.")
     feather = "Feather: https://github.com/feathericons/feather\n" if name == "lucide" else ""
     build = spec.get("artwork_build")
     artwork_notes = spec.get("artwork_notes")
     build_notice = f"Artwork distribution: {build}\n" if build else ""
     extra_notice = f"{artwork_notes}\n" if artwork_notes else ""
     readme_notes = f"{artwork_notes}\n\n" if artwork_notes else ""
+    retained_source = ""
+    retained_notice = b""
+    retained = spec.get("retained_artwork")
+    if retained:
+        repo, commit = retained["repo"], retained["commit"]
+        retained_source = f"Retained artwork: https://github.com/{repo}/tree/{commit}\n"
+        retained_notice = checked(download(
+            f"https://raw.githubusercontent.com/{repo}/{commit}/LICENSE",
+            cache / f"{name}-retained-LICENSE" if cache else None,
+        ), retained["sha256"], "retained artwork licence")
+    retained_section = (b"\n\nRetained artwork notice:\n" + retained_notice) if retained_notice else b""
     description = spec.get("description", f"SVG icons from {spec['artwork']} for oxblade.")
     grouped = "parts" in spec
     how_to = (", ".join(f"`icon_set!({crate.replace('-', '_')}::{part['module']})` (`{part['prefix']}-`)"
@@ -317,8 +328,8 @@ workspace = true
         "NOTICE": (f"{provenance}\n\n"
                    f"PHP source: https://github.com/{spec['repo']}/tree/{spec['commit']}\n"
                    f"Artwork: https://github.com/{spec['artwork_repo']}/tree/{spec['artwork_commit']}\n"
-                   f"{build_notice}{extra_notice}{feather}Asset terms: {', '.join(ids)}\n\n"
-                   "Original artwork notice:\n").encode() + artwork + b"\n\nPHP wrapper notice:\n" + wrapper,
+                   f"{build_notice}{retained_source}{extra_notice}{feather}Asset terms: {', '.join(ids)}\n\n"
+                   "Original artwork notice:\n").encode() + artwork + retained_section + b"\n\nPHP wrapper notice:\n" + wrapper,
         "README.md": (f"# {crate}\n\n{lead}{len(icons):,} SVGs from {provenance}, copied byte for byte from the "
                       f"[pinned PHP release](https://github.com/{spec['repo']}/tree/{spec['commit']}). "
                       f"Register {'only the styles you need with' if grouped else 'the set with'} {how_to}.\n\n"
@@ -326,6 +337,8 @@ workspace = true
                       "See [NOTICE](NOTICE) and [LICENSES](LICENSES/) for the upstream terms and credits. "
                       "Include the relevant notices when redistributing the embedded assets.\n").encode(),
     }
+    if retained_notice:
+        files["LICENSES/retained-artwork-LICENSE.txt"] = retained_notice
     for id_ in ids:
         if id_ == "CC-BY-4.0":
             files["LICENSES/artwork-LICENSE.txt"] = artwork
