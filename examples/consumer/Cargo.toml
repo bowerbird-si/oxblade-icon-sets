@@ -7,7 +7,7 @@ edition = "2024"
 publish = false
 
 [dependencies]
-oxblade-icons = { git = "https://github.com/bowerbird-si/oxblade-icons", rev = "0825ff3f8665a740645d7aeb2170333e749b5f14", default-features = false }
+oxblade-icons = { version = "0.2", default-features = false }
 oxblade-heroicons = { path = "../../crates/oxblade-heroicons" }
 oxblade-lucide = { path = "../../crates/oxblade-lucide" }
 oxblade-phosphor = { path = "../../crates/oxblade-phosphor" }
