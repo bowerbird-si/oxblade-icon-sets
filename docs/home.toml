@@ -1,0 +1,65 @@
+tagline = "Independently versioned SVG icon crates for oxblade-icons, copied byte for byte from pinned Blade icon packages."
+lead = "Install only the icon sets you use: Heroicons, Lucide, Lucide Lab, Phosphor, Tabler, Bootstrap Icons, Feather, and Font Awesome Free. Every crate is `no_std`, has zero dependencies, no build script and no runtime file reads, and ships its upstream licence notices."
+install = "cargo add oxblade-icons oxblade-heroicons"
+
+[[feature]]
+title = "Eight ready-made sets"
+text = "Ships Heroicons, Lucide, Lucide Lab, Phosphor, Tabler, Bootstrap Icons, Feather and Font Awesome Free with the same icon names as their PHP Blade packages."
+
+[[feature]]
+title = "Independent crate versions"
+text = "Each set is published and versioned separately, so updating one collection does not touch the others."
+
+[[feature]]
+title = "Zero dependencies, no runtime I/O"
+text = "Every crate is `no_std`, has no dependencies, no build script and no runtime file reads."
+
+[[feature]]
+title = "Copied byte for byte"
+text = "Each set copies the original SVG files byte for byte from a pinned release of the PHP icon package."
+
+[[feature]]
+title = "Compile-time format check"
+text = "Each crate exports data format 1, which `oxblade-icons`' `icon_set!` macro verifies at compile time."
+
+[[feature]]
+title = "Upstream notices included"
+text = "The Rust code is MIT-licensed and every crate ships its upstream `NOTICE` and `LICENSES/` files."
+
+[[example]]
+title = "Register Heroicons and Lucide"
+text = "Pass each set crate to `icon_set!` when building your `Icons` registry."
+lang = "rust"
+code = """
+use oxblade_icons::{Attributes, Icons, icon_set};
+
+fn main() -> oxblade_icons::Result<()> {
+    let icons = Icons::builder()
+        .set(icon_set!(oxblade_heroicons))
+        .set(icon_set!(oxblade_lucide))
+        .build()?;
+
+    println!("{}", icons.svg("heroicon-o-home", "size-6", Attributes::new().decorative())?);
+    println!("{}", icons.svg("lucide-map-pin", "w-4", Attributes::new().decorative())?);
+    Ok(())
+}
+"""
+
+[[example]]
+title = "Register Font Awesome styles separately"
+text = "`oxblade-fa` exposes `solid` (`fas`), `regular` (`far`) and `brands` (`fab`) as separate modules so you register only the styles you use."
+lang = "rust"
+code = """
+use oxblade_icons::{Attributes, Icons, icon_set};
+
+fn main() -> oxblade_icons::Result<()> {
+    let icons = Icons::builder()
+        .set(icon_set!(oxblade_fa::solid))
+        .set(icon_set!(oxblade_fa::brands))
+        .build()?;
+
+    println!("{}", icons.svg("fas-house", "size-4", Attributes::new().decorative())?);
+    println!("{}", icons.svg("fab-github", "size-4", Attributes::new().label("GitHub"))?);
+    Ok(())
+}
+"""

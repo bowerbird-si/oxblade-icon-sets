@@ -1,10 +1,10 @@
 # Getting started
 
-This page adds an icon set crate to a Rust project and registers it with oxblade-icons.
+Add one or more generated icon set crates to a Rust project and register them with oxblade-icons.
 
 ## Install
 
-Add the renderer and the set crates you want:
+There is no umbrella `oxblade-icon-sets` crate on crates.io; add the renderer and only the set crates your application uses:
 
 ```toml
 [dependencies]
@@ -13,10 +13,11 @@ oxblade-heroicons = "0.1"
 oxblade-lucide = "0.1"
 ```
 
+All eight published crates (`oxblade-heroicons`, `oxblade-lucide`, `oxblade-lucide-lab`, `oxblade-phosphor`, `oxblade-tabler`, `oxblade-bootstrap-icons`, `oxblade-feather`, and `oxblade-fa`) are `no_std` with zero dependencies.
+
 ## Register
 
-`icon_set!` takes one set crate and returns a registered set with the crate's name, prefix, source and
-licence notice. Call `.set(...)` once per crate:
+`icon_set!` (exported by `oxblade-icons`) takes one set crate or submodule and returns an `IconSet` with the set's name, prefix, upstream source and licence notice. Call `.set(...)` once per set:
 
 ```rust
 use oxblade_icons::{Attributes, Icons, icon_set};
@@ -27,21 +28,31 @@ fn main() -> oxblade_icons::Result<()> {
         .set(icon_set!(oxblade_lucide))
         .build()?;
 
-    println!("{}", icons.svg("heroicon-o-home", "size-6", Attributes::new())?);
-    println!("{}", icons.svg("lucide-map-pin", "w-4", Attributes::new())?);
+    println!("{}", icons.svg("heroicon-o-home", "size-6", Attributes::new().decorative())?);
+    println!("{}", icons.svg("lucide-map-pin", "w-4", Attributes::new().decorative())?);
     Ok(())
 }
 ```
 
-The macro checks the crate's data format at compile time, so a set crate and an oxblade-icons version
-that don't match fail to build instead of failing at run time.
+For Font Awesome (`oxblade-fa`), register the individual style modules rather than the crate root:
 
-In oxblade templates the same names work in all four Blade Icons forms, for example
-`<x-heroicon-o-home class="size-6" />`. See the oxblade-icons
-[Blade templates](https://github.com/bowerbird-si/oxblade-icons/blob/main/docs/blade.md) page.
+```rust
+use oxblade_icons::{Icons, icon_set};
+
+let icons = Icons::builder()
+    .set(icon_set!(oxblade_fa::solid))
+    .set(icon_set!(oxblade_fa::regular))
+    .set(icon_set!(oxblade_fa::brands))
+    .build()?;
+```
+
+`icon_set!` checks `FORMAT == 1` at compile time, so a set crate and an `oxblade-icons` version whose data formats differ fail to compile instead of failing at run time.
+
+In [oxblade](https://oss.bowerbird.si/oxblade/) templates, the same names work in all four Blade Icons forms, for example `<x-heroicon-o-home class="size-6" />`. See the oxblade-icons [Blade templates](https://oss.bowerbird.si/oxblade-icons/docs/blade/) guide.
 
 ## Next
 
-- [The sets](sets.md): name styles, versions and licences.
-- The oxblade-icons [guide](https://github.com/bowerbird-si/oxblade-icons/blob/main/docs/index.md):
-  classes, attributes, fallbacks and the Laravel provider.
+- [The sets](sets.md): name styles, key counts, prefixes, versions and licences for all eight crates.
+- [Icon gallery](gallery.md): browse Heroicons and Lucide names visually.
+- [Cookbook](cookbook.md): choosing a set, Font Awesome styles, Lucide Lab, third-party notices and binary size.
+- [oxblade-icons guide](https://oss.bowerbird.si/oxblade-icons/docs/): classes, attributes, fallbacks, custom SVGs and the Laravel provider.
