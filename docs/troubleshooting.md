@@ -2,6 +2,17 @@
 
 Fix common setup, compilation, naming and generator issues when using the oxblade-icon-sets crates.
 
+## Common issues at a glance
+
+| Symptom | Cause | Fix |
+| --- | --- | --- |
+| `cargo add oxblade-icon-sets` fails | Repository name, not a published umbrella crate | Add `oxblade-icons` plus each set crate (`oxblade-heroicons`, `oxblade-lucide`, ...) |
+| `icon_set!(oxblade_fa)` fails to compile | Font Awesome splits into three submodules | Register `oxblade_fa::solid`, `oxblade_fa::regular`, and/or `oxblade_fa::brands` |
+| `tabler-section` fallback missing | Data crates carry no implicit fallback | Chain `.fallback("section")` on `icon_set!(oxblade_tabler)` |
+| `feathericon-table` returns `Error::NotFound` | Pinned Feather release omits `table` | Use another set (`lucide-table`, `heroicon-o-table-cells`) or add a custom static icon |
+| Duplicate `class` attribute on `<svg>` | Upstream Tabler/Bootstrap/Feather SVGs include `class` | Browsers honor the first `class` in HTML; use Heroicons/Lucide/Phosphor for strict XML |
+| `generate.py --check` fails offline | Generator fetches pinned archives unless cached | Pass `--archive-cache <dir>` |
+
 ## `cargo add oxblade-icon-sets` fails with "crate not found"
 
 **Cause:** `oxblade-icon-sets` is the repository name, not a published umbrella crate. Each icon collection is published as its own independently versioned crate.

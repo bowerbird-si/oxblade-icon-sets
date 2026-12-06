@@ -48,7 +48,34 @@ let icons = Icons::builder()
 
 `icon_set!` checks `FORMAT == 1` at compile time, so a set crate and an `oxblade-icons` version whose data formats differ fail to compile instead of failing at run time.
 
-In [oxblade](https://oss.bowerbird.si/oxblade/) templates, the same names work in all four Blade Icons forms, for example `<x-heroicon-o-home class="size-6" />`. See the oxblade-icons [Blade templates](https://oss.bowerbird.si/oxblade-icons/docs/blade/) guide.
+## Use in Laravel and oxblade
+
+Enable the `laravel` feature on `oxblade-icons`, register `BladeServiceProvider` and `IconsServiceProvider` with your chosen set crates, and render icons in `.blade.html` views using the same prefixed names:
+
+```rust
+use laravel::Application;
+use oxblade_icons::{icon_set, laravel::IconsServiceProvider};
+use oxblade_laravel::{BladeEngine, BladeServiceProvider};
+
+let app = Application::configure()
+    .with_providers(|providers| {
+        providers.add(BladeServiceProvider::new(|_| BladeEngine::new()));
+        providers.add(
+            IconsServiceProvider::new()
+                .set(icon_set!(oxblade_heroicons))
+                .set(icon_set!(oxblade_lucide)),
+        );
+    })
+    .create();
+```
+
+```html
+<x-heroicon-o-home class="size-6" />
+<x-icon name="lucide-map-pin" class="w-4" />
+{{ svg('heroicon-o-home', 'size-6') }}
+```
+
+See the oxblade-icons [Blade templates](https://oss.bowerbird.si/oxblade-icons/docs/blade/) guide for all four template forms and fallback rules.
 
 ## Next
 

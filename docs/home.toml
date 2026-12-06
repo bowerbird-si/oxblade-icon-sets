@@ -63,3 +63,13 @@ fn main() -> oxblade_icons::Result<()> {
     Ok(())
 }
 """
+
+[[example]]
+title = "Render icons in oxblade templates"
+text = "Once registered with `IconsServiceProvider` or `blade::register`, use the same prefixed icon names in Blade views."
+lang = "html"
+code = """
+<x-heroicon-o-home class="size-6" />
+<x-lucide-map-pin class="w-4" />
+{{ svg('fas-house', 'size-4') }}
+"""
