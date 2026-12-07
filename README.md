@@ -1,7 +1,7 @@
 # oxblade-icon-sets
 
 <!-- kit:badges -->
-[![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/oxblade-icon-sets/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/oxblade-icon-sets/actions/workflows/ci.yml) [![status: alpha](https://img.shields.io/badge/status-alpha-orange?style=flat)](#status-and-licence) [![crates.io](https://img.shields.io/crates/v/oxblade-bootstrap-icons?style=flat&logo=rust&label=crates.io)](https://crates.io/crates/oxblade-bootstrap-icons) [![docs.rs](https://img.shields.io/docsrs/oxblade-bootstrap-icons?style=flat&logo=docsdotrs&label=docs.rs)](https://docs.rs/oxblade-bootstrap-icons) [![MSRV 1.99](https://img.shields.io/badge/MSRV-1.99-blue?style=flat&logo=rust)](#compatibility) [![unsafe forbidden](https://img.shields.io/badge/unsafe-forbidden-brightgreen?style=flat&logo=rust)](https://github.com/rust-secure-code/safety-dance/)
+[![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/oxblade-icon-sets/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/oxblade-icon-sets/actions/workflows/ci.yml) [![status: alpha](https://img.shields.io/badge/status-alpha-orange?style=flat)](#status-and-licence) [![crates.io](https://img.shields.io/crates/v/oxblade-bootstrap-icons?style=flat&logo=rust&label=crates.io)](https://crates.io/crates/oxblade-bootstrap-icons) [![docs.rs](https://img.shields.io/docsrs/oxblade-bootstrap-icons?style=flat&logo=docsdotrs&label=docs.rs)](https://docs.rs/oxblade-bootstrap-icons) [![MSRV 1.99](https://img.shields.io/badge/MSRV-1.99-blue?style=flat&logo=rust)](#compatibility) [![unsafe forbidden](https://img.shields.io/badge/unsafe-forbidden-brightgreen?style=flat&logo=rust)](crates/oxblade-bootstrap-icons/src/lib.rs)
 <!-- /kit:badges -->
 
 Generated SVG icon sets for oxblade.
@@ -61,16 +61,16 @@ are generated.
 ## Compatibility
 
 <!-- kit:compatibility -->
-| Crate | Framework | MSRV |
-| --- | --- | --- |
-| `oxblade-bootstrap-icons` | none | 1.99 |
-| `oxblade-fa` | none | 1.99 |
-| `oxblade-feather` | none | 1.99 |
-| `oxblade-heroicons` | none | 1.99 |
-| `oxblade-lucide` | none | 1.99 |
-| `oxblade-lucide-lab` | none | 1.99 |
-| `oxblade-phosphor` | none | 1.99 |
-| `oxblade-tabler` | none | 1.99 |
+| Crate | Framework | Lowest supported | Latest tested | MSRV |
+| --- | --- | --- | --- | --- |
+| `oxblade-bootstrap-icons` | none | — | — | 1.99 |
+| `oxblade-fa` | none | — | — | 1.99 |
+| `oxblade-feather` | none | — | — | 1.99 |
+| `oxblade-heroicons` | none | — | — | 1.99 |
+| `oxblade-lucide` | none | — | — | 1.99 |
+| `oxblade-lucide-lab` | none | — | — | 1.99 |
+| `oxblade-phosphor` | none | — | — | 1.99 |
+| `oxblade-tabler` | none | — | — | 1.99 |
 <!-- /kit:compatibility -->
 
 The set crates are `no_std` and export data format 1, which oxblade-icons' `icon_set!` checks at
