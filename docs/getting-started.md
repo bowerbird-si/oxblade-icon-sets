@@ -8,7 +8,7 @@ There is no umbrella `oxblade-icon-sets` crate on crates.io; add the renderer an
 
 ```toml
 [dependencies]
-oxblade-icons = "0.2"
+oxblade-icons = "0.3"
 oxblade-heroicons = "0.1"
 oxblade-lucide = "0.1"
 ```
