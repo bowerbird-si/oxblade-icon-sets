@@ -35,9 +35,9 @@ dependencies = [
 
 [[package]]
 name = "oxblade-icons"
-version = "0.3.0"
+version = "0.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "62aafeb3bf9e0ffe599b889ee9d0f70448c4baf021c2df699e985600bf264ba6"
+checksum = "9c7759e8988b5485e1063c5a53bf967ffbbe67654432cccb1b71acf54e26e691"
 
 [[package]]
 name = "oxblade-lucide"

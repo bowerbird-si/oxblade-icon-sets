@@ -27,7 +27,7 @@ The generated Rust code in all eight crates is MIT-licensed. Check the artwork l
 
 ```toml
 [dependencies]
-oxblade-icons = "0.3"
+oxblade-icons = "0.4"
 oxblade-fa = "0.1"
 ```
 
@@ -65,7 +65,7 @@ fn main() -> oxblade_icons::Result<()> {
 
 ```toml
 [dependencies]
-oxblade-icons = "0.3"
+oxblade-icons = "0.4"
 oxblade-lucide = "0.1"
 oxblade-lucide-lab = "0.1"
 ```
@@ -101,7 +101,7 @@ fn main() -> oxblade_icons::Result<()> {
 
 ```toml
 [dependencies]
-oxblade-icons = "0.3"
+oxblade-icons = "0.4"
 oxblade-tabler = "0.1"
 ```
 
