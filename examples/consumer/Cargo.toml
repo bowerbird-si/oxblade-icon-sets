@@ -7,7 +7,7 @@ edition = "2024"
 publish = false
 
 [dependencies]
-oxblade-icons = { version = "0.4", default-features = false }
+oxblade-icons = { version = "0.5", default-features = false }
 oxblade-heroicons = { path = "../../crates/oxblade-heroicons" }
 oxblade-lucide = { path = "../../crates/oxblade-lucide" }
 oxblade-phosphor = { path = "../../crates/oxblade-phosphor" }

@@ -109,7 +109,7 @@ Names match the PHP set's default prefix, for example `feathericon-home`. The PH
 ship Feather's `table` icon, so the crate omits it too. Source SVGs carry their own CSS classes and
 handle custom classes [the same way as Tabler](#tabler-oxblade-tabler).
 For a custom prefix, register the table using
-[`IconSet::from_static`](https://docs.rs/oxblade-icons/0.4.0/oxblade_icons/struct.IconSet.html#method.from_static).
+[`IconSet::from_static`](https://docs.rs/oxblade-icons/0.5.0/oxblade_icons/struct.IconSet.html#method.from_static).
 
 ## Free solid, regular and brand icons: `oxblade-fa`
 

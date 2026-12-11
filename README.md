@@ -31,7 +31,7 @@ dependencies, no build script and no runtime file reads.
 
 ```toml
 [dependencies]
-oxblade-icons = "0.4"
+oxblade-icons = "0.5"
 oxblade-lucide = "0.1"
 ```
 
