@@ -164,7 +164,7 @@ Each crate packages:
 
 - `NOTICE`: the pinned source, the artwork's original licence notice and the PHP package's licence
   notice. For Lucide it also lists the icons derived from Feather, with Feather's MIT notice.
-- `LICENSES/`: the licence texts, one file per licence, plus the PHP package's licence.
+- `LICENSES/`: the SPDX licence texts (one file per SPDX ID); full upstream artwork and PHP wrapper notices are in `NOTICE`.
 - `svg.sha256`: the SHA-256 of every SVG file.
 
 The Rust code that the generator writes is MIT. The artwork keeps its own terms. If you redistribute

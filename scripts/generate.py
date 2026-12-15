@@ -324,7 +324,6 @@ workspace = true
     files = {
         "Cargo.toml": cargo.encode(),
         "LICENSE": (ROOT / "LICENSE").read_bytes(),
-        "LICENSES/php-wrapper-MIT.txt": wrapper,
         "NOTICE": (f"{provenance}\n\n"
                    f"PHP source: https://github.com/{spec['repo']}/tree/{spec['commit']}\n"
                    f"Artwork: https://github.com/{spec['artwork_repo']}/tree/{spec['artwork_commit']}\n"
@@ -337,11 +336,8 @@ workspace = true
                       "See [NOTICE](NOTICE) and [LICENSES](LICENSES/) for the upstream terms and credits. "
                       "Include the relevant notices when redistributing the embedded assets.\n").encode(),
     }
-    if retained_notice:
-        files["LICENSES/retained-artwork-LICENSE.txt"] = retained_notice
     for id_ in ids:
         if id_ == "CC-BY-4.0":
-            files["LICENSES/artwork-LICENSE.txt"] = artwork
             files["LICENSES/CC-BY-4.0.txt"] = checked(
                 (ROOT / "license-sources/CC-BY-4.0.txt").read_bytes(),
                 spec["legalcode_sha256"], "CC BY 4.0 legal code",
